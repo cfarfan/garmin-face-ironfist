@@ -4,9 +4,13 @@ echo ===================================================
 echo   IRON FIST - Garmin Connect IQ Simulator Launcher
 echo ===================================================
 
-set "JAVA_HOME=C:\Program Files\Microsoft\jdk-17.0.20.101-hotspot"
-set "PATH=%JAVA_HOME%\bin;%PATH%"
-set "SDK_BIN=C:\Users\camil\AppData\Roaming\Garmin\ConnectIQ\Sdks\connectiq-sdk-win-9.3.0-2026-10-20-95888f262\bin"
+if defined JAVA_HOME set "PATH=%JAVA_HOME%\bin;%PATH%"
+if not defined SDK_BIN (
+    if exist "%APPDATA%\Garmin\ConnectIQ\current-sdk.cfg" (
+        set /p SDK_ROOT=<"%APPDATA%\Garmin\ConnectIQ\current-sdk.cfg"
+    )
+)
+if not defined SDK_BIN if defined SDK_ROOT set "SDK_BIN=%SDK_ROOT%\bin"
 set "PROJECT_DIR=%~dp0"
 
 set "DEVICE=%~1"

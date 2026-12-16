@@ -7,6 +7,7 @@
 [![Compatible Devices](https://img.shields.io/badge/Fēnix%208-AMOLED%20%26%20Solar-e5a93c.svg)](https://www.garmin.com)
 [![Motörhead Tribute](https://img.shields.io/badge/Motörhead-Iron%20Fist%201982-dc2626.svg)](https://imotorhead.com)
 [![Universal Complications](https://img.shields.io/badge/Complications-25%2B%20Metrics-06b6d4.svg)](#-supported-complication-slots)
+[![License: GPL-3.0-or-later](https://img.shields.io/badge/license-GPL--3.0--or--later-blue.svg)](LICENSE)
 
 ---
 
@@ -54,7 +55,7 @@ Garmin's `ActivityMonitor` only aggregates today's total steps and calories, com
 ## 🗂️ Project Architecture
 
 ```
-iron-fist/
+garmin-face-ironfist/
 ├── manifest.xml                     # Connect IQ App manifest (Permissions, minApiLevel, Fenix 8 products)
 ├── monkey.jungle                    # Connect IQ Jungle build configuration
 ├── developer_key                    # RSA Developer Signing Key
@@ -139,6 +140,6 @@ monkeyc -d fenix847mm \
 
 ## 📜 License & Credits
 
-* Created with pair programming for **Camilo**.
+* Licensed under the **GNU General Public License v3.0 or later** (`GPL-3.0-or-later`). See [LICENSE](LICENSE) for the full text.
 * Dedicated to the legacy of **Ian "Lemmy" Kilmister** & **Motörhead** (1975–2015).
 * Inspired by Garmin International's Fēnix 8 design language.
