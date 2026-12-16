@@ -1,0 +1,6 @@
+project.manifest = manifest.xml
+
+# Connect IQ Jungle Build configuration for Iron Fist Watch Face
+base.sourcePath = source
+base.resourcePath = resources
+

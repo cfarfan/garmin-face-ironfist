@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Iron Fist Watch Face for Garmin Fenix 8 & compatible Garmin devices
+    Inspired by Garmin Fenix 8 stock "Iron Grit" with universal complication slots
+    In honor of Motörhead and rock music lovers, crafted for athletes and full personalization.
+-->
+<iq:manifest version="3" xmlns:iq="http://www.garmin.com/xml/connectiq">
+    <iq:application
+        entry="IronFistApp"
+        id="f1571982-f157-4882-9076-1982f1570001"
+        launcherIcon="@Drawables.LauncherIcon"
+        minApiLevel="3.3.0"
+        name="@Strings.AppName"
+        type="watchface">
+
+        <!-- Core Permissions for Garmin System 6/7, Swimming history & Complications -->
+        <iq:permissions>
+            <iq:uses-permission id="ComplicationSubscriber"/>
+            <iq:uses-permission id="UserProfile"/>
+            <iq:uses-permission id="SensorHistory"/>
+            <iq:uses-permission id="Positioning"/>
+        </iq:permissions>
+
+        <!-- Supported Devices: Garmin Fenix, Forerunner, Venu, Epix, Enduro, MARQ, D2, Descent, Approach -->
+        <iq:products>
+            <!-- Garmin Fenix 8 AMOLED & Solar Series -->
+            <iq:product id="fenix847mm"/>
+            <iq:product id="fenix851mm"/>
+            <iq:product id="fenix843mm"/>
+            <iq:product id="fenix8solar47mm"/>
+            <iq:product id="fenix8solar51mm"/>
+            <iq:product id="fenixe"/>
+
+            <!-- Garmin Enduro Series -->
+            <iq:product id="enduro3"/>
+
+            <!-- Garmin Epix 2 & Epix Pro Series -->
+            <iq:product id="epix2"/>
+            <iq:product id="epix2pro42mm"/>
+            <iq:product id="epix2pro47mm"/>
+            <iq:product id="epix2pro51mm"/>
+
+            <!-- Garmin Fenix 7 & Fenix 7 Pro Series -->
+            <iq:product id="fenix7"/>
+            <iq:product id="fenix7pro"/>
+            <iq:product id="fenix7s"/>
+            <iq:product id="fenix7spro"/>
+            <iq:product id="fenix7x"/>
+            <iq:product id="fenix7xpro"/>
+
+            <!-- Garmin Fenix 6 & Fenix 6 Pro Series -->
+            <iq:product id="fenix6"/>
+            <iq:product id="fenix6pro"/>
+            <iq:product id="fenix6s"/>
+            <iq:product id="fenix6spro"/>
+            <iq:product id="fenix6xpro"/>
+
+            <!-- Garmin Forerunner Running Series -->
+            <iq:product id="fr965"/>
+            <iq:product id="fr955"/>
+            <iq:product id="fr945"/>
+            <iq:product id="fr945lte"/>
+            <iq:product id="fr745"/>
+            <iq:product id="fr265"/>
+            <iq:product id="fr265s"/>
+            <iq:product id="fr255"/>
+            <iq:product id="fr255m"/>
+            <iq:product id="fr255s"/>
+            <iq:product id="fr255sm"/>
+            <iq:product id="fr245"/>
+            <iq:product id="fr245m"/>
+            <iq:product id="fr165"/>
+            <iq:product id="fr165m"/>
+
+            <!-- Garmin Venu & vívoactive Series -->
+            <iq:product id="venu3"/>
+            <iq:product id="venu3s"/>
+            <iq:product id="venu2"/>
+            <iq:product id="venu2plus"/>
+            <iq:product id="venu2s"/>
+            <iq:product id="venu"/>
+            <iq:product id="venusq2"/>
+            <iq:product id="venusq2m"/>
+            <iq:product id="vivoactive5"/>
+            <iq:product id="vivoactive4"/>
+            <iq:product id="vivoactive4s"/>
+
+            <!-- Garmin D2 & Descent Aviator/Dive Series -->
+            <iq:product id="d2mach1"/>
+            <iq:product id="d2airx10"/>
+            <iq:product id="descentmk343mm"/>
+            <iq:product id="descentmk3i51mm"/>
+
+            <!-- Garmin MARQ Gen 2 Luxury Tool Watches -->
+            <iq:product id="marq2"/>
+            <iq:product id="marq2aviator"/>
+
+            <!-- Garmin Approach Golf Series -->
+            <iq:product id="approachs7042mm"/>
+            <iq:product id="approachs7047mm"/>
+        </iq:products>
+
+        <iq:languages>
+            <iq:language>eng</iq:language>
+            <iq:language>spa</iq:language>
+            <iq:language>deu</iq:language>
+            <iq:language>fra</iq:language>
+            <iq:language>ita</iq:language>
+        </iq:languages>
+
+    </iq:application>
+</iq:manifest>

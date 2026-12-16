@@ -1,0 +1,31 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Run Garmin Simulator (Fēnix 8 43mm)",
+            "type": "shell",
+            "command": "${workspaceFolder}\\preview_fenix8.bat",
+            "problemMatcher": [],
+            "group": {
+                "kind": "test",
+                "isDefault": true
+            },
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "focus": true,
+                "panel": "shared"
+            }
+        },
+        {
+            "label": "Build Watch Face (Fēnix 8 43mm)",
+            "type": "shell",
+            "command": "\"C:\\Program Files\\Microsoft\\jdk-17.0.20.101-hotspot\\bin\\java.exe\" -Xms1g -Dfile.encoding=UTF-8 -jar \"C:\\Users\\camil\\AppData\\Roaming\\Garmin\\ConnectIQ\\Sdks\\connectiq-sdk-win-9.3.0-2026-10-20-95888f262\\bin\\monkeybrains.jar\" -o \"${workspaceFolder}\\build\\ironfist_fenix843mm.prg\" -f \"${workspaceFolder}\\monkey.jungle\" -y \"${workspaceFolder}\\docs\\adr\\developer_key\" -d fenix843mm -w -r",
+            "problemMatcher": [],
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            }
+        }
+    ]
+}

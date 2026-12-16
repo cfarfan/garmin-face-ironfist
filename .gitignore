@@ -1,0 +1,28 @@
+# Garmin Connect IQ build artifacts
+bin/
+build/
+gen/
+internal-mir/
+mir/
+*.prg
+*.iq
+
+# Scratch & temp
+.scratch/
+scratch/
+*.log
+
+# Keys & Secrets
+developer_key
+*.der
+*.pem
+*.key
+.env
+.env.*
+!.env.example
+
+# OS & Editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
