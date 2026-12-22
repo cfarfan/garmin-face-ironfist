@@ -16,6 +16,9 @@ signed in with your Garmin account.
      unusual symbols, which have made uploads fail for other developers.
    - Screenshots: `docs/screenshots/hero.png`, `theme-cyan.png`, `theme-line-white.png`,
      `always-on.png`, `solar.png`, `solar-sleep.png` (PNG).
+   - Hero image (optional, exactly 1440x720, JPG/GIF/PNG, max 2048 KB):
+     `docs/store/hero-1440x720.jpg`
+   - Limits on the form: title 50 characters, description and "What's new" 4000 each.
    - Source / support URL: https://github.com/cfarfan/garmin-face-ironfist
 4. Submit. While Garmin reviews it the app is hidden from the store, but you can preview it and
    download it to your own watch to test. Garmin emails you when it is approved.
