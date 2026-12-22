@@ -8,17 +8,17 @@ The watch face runtime, complication pipeline, and visual layout replicating and
 The primary clock screen application executing within the Garmin Connect IQ runtime on wearable devices.
 _Avoid_: App, widget, skin
 
-**Glance**:
-A summary widget view in the Garmin operating system launched directly when a complication is tapped.
-_Avoid_: Sub-app, widget view, full screen app
-
-**Touch Complication**:
-An interactive dial region registered with the system delegate that triggers an operating system transition to a native glance.
-_Avoid_: Clickable area, button, touch hotspot
+**Customize Menu**:
+The face's settings screen on the watch itself (Watch Face > Iron Fist > Customize), with a live preview of the whole dial while browsing themes and slot metrics.
+_Avoid_: Watch settings, on-device settings, config screen
 
 **Low-Power Mode**:
-The power-saving display state entered when the user's wrist drops, restricting full-screen canvas redraws on AMOLED displays.
+The power-saving display state entered when the user's wrist drops: the face redraws once a minute. On AMOLED displays it shows the Always-On Look; on MIP displays the full face without seconds.
 _Avoid_: Sleep mode, standby, dim mode, ambient mode
+
+**Always-On Look**:
+The white outline version of the dial drawn in Low-Power Mode on burn-in screens, with alternate pixel rows dark and a small shift each minute.
+_Avoid_: AOD skin, dim face, night mode
 
 ## Dial Geometry
 
@@ -82,18 +82,14 @@ _Avoid_: Goal quota, target metric, exercise objective
 
 ## Visual Styling & Typography
 
-**Motörhead Preset**:
-A curated dial color palette inspired by the discography and visual identity of Motörhead and Lemmy Kilmister.
-_Avoid_: Color scheme, watch skin, style
+**Theme**:
+One of the 25 colour palettes with its own background and digit artwork (`ThemeArt.mc`), in a filled style with shading or a line style with outlines on black.
+_Avoid_: Preset, skin, color scheme
 
-**Steelfish**:
-The condensed display typeface used for primary time numerals and the VO2 Max glyph.
-_Avoid_: Primary font, hour font, tall font
+**Quantico**:
+The typeface of every number except the big time digits, rendered into per-watch bitmap fonts.
+_Avoid_: OCR font, number font, small font
 
-**Eurostile**:
-The geometric sans-serif typeface used for seconds numerals, calendar dates, and weekday abbreviations.
-_Avoid_: Date font, secondary font, subdial font
-
-**OCR-A**:
-The monospaced technical typeface used for subdial complication metrics and sensor readouts.
-_Avoid_: Widget font, small font, monospace font
+**Rajdhani**:
+The typeface of the big hour and minute digits (as artwork), the date and the small labels.
+_Avoid_: Time font, primary font, tall font

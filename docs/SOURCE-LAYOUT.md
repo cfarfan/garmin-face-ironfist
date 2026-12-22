@@ -1,19 +1,8 @@
-# Iron Fist — Connect IQ watch face source
+# Iron Fist — source layout
 
 The Iron Fist fēnix 8 watch face (43 mm, 47 mm, 47 mm Solar) in Monkey C: stacked hours and minutes,
-two side dials, four corner readings, a top gauge, a seconds ring and 20 colour themes.
-
-## Build
-
-1. Install the Connect IQ SDK and a developer key.
-2. From this folder:
-
-   ```
-   monkeyc -o iron-fist-fenix843mm.prg -f monkey.jungle -y <developer_key> -d fenix843mm
-   ```
-
-   (`generators/build_face.ps1` builds all three sizes and stamps the build time into the
-   face's Customize menu.)
+two side dials, four corner readings, a top gauge, a seconds ring and 25 colour themes.
+To build it, see the [README](../README.md#build).
 
 ## Layout of the source
 
@@ -23,7 +12,7 @@ two side dials, four corner readings, a top gauge, a seconds ring and 20 colour 
 | `source/IronFistWatchFace.mc` | The app, the on-watch Customize menu and its live preview |
 | `source/MetricProvider.mc` | **Slot-agnostic metrics**: any slot can show any metric |
 | `source/ActivityHistory.mc` | Swim/run/bike sums from the activity history (5-minute cache) |
-| `source/ThemeArt.mc`, `source/SecSegs.mc`, `source/WeekMarks.mc` | Generated tables (themes, seconds marks, day letters) |
+| `source/ThemeArt.mc`, `source/WeekMarks.mc` | Generated tables (themes, day letters); the seconds marks are in `resources-<watch>/secsegs` |
 | `resources/properties/properties.xml` | Settings values and defaults |
 | `resources/settings/settings.xml` | Phone (Garmin Connect) settings screens |
 | `resources/strings/strings.xml` | Names of metrics, options and themes |

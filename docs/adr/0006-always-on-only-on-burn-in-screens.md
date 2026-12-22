@@ -1,0 +1,3 @@
+# Always-On Look Only on Burn-In Screens
+
+AMOLED watches turn the screen off in low-power mode if more than 10% of it is lit or a pixel stays lit for over three minutes, so while asleep the face draws a white outline version with every other pixel row dark, moving a few pixels each minute (about 6% lit). MIP screens (fēnix 8 Solar) have no such limit and spend most of their time asleep, so drawing that dimmed version there would make it the face users usually see. We choose the look by `DeviceSettings.requiresBurnInProtection`: burn-in screens get the always-on look, and MIP screens keep the full face with the seconds ring unlit while asleep.
