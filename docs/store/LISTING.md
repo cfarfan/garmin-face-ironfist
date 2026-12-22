@@ -14,10 +14,12 @@ signed in with your Garmin account.
    - Version: **1.0.0** (each later upload needs a higher one)
    - Description and "What's new": paste from below. Plain text only: no emoji or
      unusual symbols, which have made uploads fail for other developers.
-   - Screenshots: `docs/screenshots/hero.png`, `theme-cyan.png`, `theme-line-white.png`,
-     `always-on.png`, `solar.png`, `solar-sleep.png` (PNG).
+   - Screen images (max 5, each under 150 KB), in order, from `docs/store/screens/`:
+     `hero.jpg`, `theme-cyan.jpg`, `solar-sleep.jpg`, `always-on.jpg`, `theme-line-neon.jpg`
    - Hero image (optional, exactly 1440x720, JPG/GIF/PNG, max 2048 KB):
      `docs/store/hero-1440x720.jpg`
+   - Cover image (500x500, under 300 KB): `docs/store/cover-500x500.jpg`
+   - Category: Digital (no subcategories). Collects user data: No. Monetization: No.
    - Limits on the form: title 50 characters, description and "What's new" 4000 each.
    - Source / support URL: https://github.com/cfarfan/garmin-face-ironfist
 4. Submit. While Garmin reviews it the app is hidden from the store, but you can preview it and
