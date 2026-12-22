@@ -59,7 +59,6 @@ class IronFistView extends WatchUi.WatchFace {
     // theme colours (Iron Fist palettes): 0 orange, 1 cyan
     private var _theme as Number = -1;
     private var ACCENT as Number = 0xFF5500;
-    private var DIAL_TRACK as Number = 0x2A150D;
     private var ACCENT2 as Number = 0xFF5500; // second colour of two-colour gradients
     private var _line as Boolean = false;     // line style: outlines on black, no shadows
     private var _text1 as Number = 0xFF5500;  // corner numbers: upper pair
@@ -206,7 +205,6 @@ class IronFistView extends WatchUi.WatchFace {
         if (t == _theme) { return; }
         _theme = t;
         ACCENT = ThemeArt.ACCENTS[t] as Number;
-        DIAL_TRACK = ThemeArt.TRACKS[t] as Number;
         ACCENT2 = ThemeArt.ACCENTS2[t] as Number;
         _line = (ThemeArt.STYLES[t] as Number) == 1;
         var text = ThemeArt.TEXTS[t] as Number;

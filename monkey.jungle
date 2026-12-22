@@ -1,7 +1,5 @@
 project.manifest = manifest.xml
 
-# Each watch also gets its own folder with the number font (Quantico) at its pixel size
-# (made by: cargo run --release --example make_bmfont).
-fenix843mm.resourcePath = $(fenix843mm.resourcePath);resources-fenix843mm
-fenix847mm.resourcePath = $(fenix847mm.resourcePath);resources-fenix847mm
-fenix8solar47mm.resourcePath = $(fenix8solar47mm.resourcePath);resources-fenix8solar47mm
+# Each watch also has its own folder with the number fonts, seconds-ring marks and week
+# letters at its pixel size (generators/make_bmfont.rs and friends): resources-<watch>/.
+# The compiler adds a resources-<device id> folder by itself, so nothing is listed here.
