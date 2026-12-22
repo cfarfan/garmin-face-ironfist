@@ -22,7 +22,7 @@ import Toybox.Weather;
 //!     m[:progress]  // 0.65 (Float 0..1) for arc and bar gauges, or null when it has none
 //!     m[:icon]      // :swim (Symbol): which icon to show
 //!
-//! In a view (see GaugeFieldView.onUpdate):
+//! In a view (see IronFistView.onUpdate):
 //!
 //!     MetricProvider.beginFrame();                        // once per onUpdate (optional)
 //!     var id = Application.Properties.getValue("LeftDial"); // any slot's chosen metric

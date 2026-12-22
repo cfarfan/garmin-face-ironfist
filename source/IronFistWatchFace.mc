@@ -3,12 +3,12 @@ import Toybox.Graphics;
 import Toybox.Lang;
 import Toybox.WatchUi;
 
-class GaugeFieldApp extends Application.AppBase {
+class IronFistWatchFace extends Application.AppBase {
     function initialize() { AppBase.initialize(); }
     function onStart(state as Dictionary?) as Void {}
     function onStop(state as Dictionary?) as Void {}
     function getInitialView() as [Views] or [Views, InputDelegates] {
-        return [ new GaugeFieldView() ];
+        return [ new IronFistView() ];
     }
     function onSettingsChanged() as Void { WatchUi.requestUpdate(); }
 
@@ -16,28 +16,28 @@ class GaugeFieldApp extends Application.AppBase {
     //! every setting the phone app offers except the title text, plus the build stamp.
     function getSettingsView() as [Views] or [Views, InputDelegates] or Null {
         var menu = new WatchUi.Menu2({ :title => Rez.Strings.MenuTitle });
-        menu.addItem(new WatchUi.MenuItem(Rez.Strings.SetTheme, ThemeArt.NAMES[GaugeFieldView.themeIndex()] as String, :theme, {}));
-        var slots = GaugeFieldSettings.SLOTS;
+        menu.addItem(new WatchUi.MenuItem(Rez.Strings.SetTheme, ThemeArt.NAMES[IronFistView.themeIndex()] as String, :theme, {}));
+        var slots = IronFistSettings.SLOTS;
         for (var i = 0; i < slots.size(); i++) {
             var s = slots[i] as Array;
             var key = s[0] as String;
-            menu.addItem(new WatchUi.MenuItem(s[1] as ResourceId, GaugeFieldSettings.readingName(GaugeFieldSettings.value(key, s[2] as Number)), key, {}));
+            menu.addItem(new WatchUi.MenuItem(s[1] as ResourceId, IronFistSettings.readingName(IronFistSettings.value(key, s[2] as Number)), key, {}));
         }
         // the metric provider's options: Start steps through each one's choices
-        var opts = GaugeFieldSettings.OPTIONS;
+        var opts = IronFistSettings.OPTIONS;
         for (var i = 0; i < opts.size(); i++) {
             var o = opts[i] as Array;
-            menu.addItem(new WatchUi.MenuItem(o[1] as ResourceId, GaugeFieldSettings.optionText(o), o[0] as String, {}));
+            menu.addItem(new WatchUi.MenuItem(o[1] as ResourceId, IronFistSettings.optionText(o), o[0] as String, {}));
         }
         // when this copy was built (tools/build_face.ps1), to tell it apart from older installs
         menu.addItem(new WatchUi.MenuItem(Rez.Strings.BuildLabel, WatchUi.loadResource(Rez.Strings.BuildStamp) as String, :build, {}));
-        return [menu, new GaugeFieldSettingsDelegate()];
+        return [menu, new IronFistSettingsDelegate()];
     }
 }
 
 //! What the settings menus need: the reading slots (any slot may show any MetricProvider
 //! metric; the top gauge only those that fill a gauge) and the provider's options.
-module GaugeFieldSettings {
+module IronFistSettings {
     //! [setting key, menu label, default metric, the metrics it may show (null: all)]
     const SLOTS = [
         ["TopArc", Rez.Strings.SlotTopGauge, MetricProvider.BATTERY, MetricProvider.GAUGES],
@@ -112,7 +112,7 @@ module GaugeFieldSettings {
 }
 
 //! Top settings menu: opens the list for the chosen item.
-class GaugeFieldSettingsDelegate extends WatchUi.Menu2InputDelegate {
+class IronFistSettingsDelegate extends WatchUi.Menu2InputDelegate {
     function initialize() {
         Menu2InputDelegate.initialize();
     }
@@ -123,26 +123,26 @@ class GaugeFieldSettingsDelegate extends WatchUi.Menu2InputDelegate {
             // a live preview of the whole face: Up/Down (or swipe) to browse, Start (or tap) to apply
             var all = [];
             for (var i = 0; i < ThemeArt.NAMES.size(); i++) { all.add(i); }
-            var preview = new GaugeFieldPreview("Theme", all, GaugeFieldView.themeIndex());
-            WatchUi.pushView(preview, new GaugeFieldPreviewDelegate(preview, item), WatchUi.SLIDE_LEFT);
-        } else if (id instanceof String && GaugeFieldSettings.optionFor(id as String) != null) {
+            var preview = new IronFistPreview("Theme", all, IronFistView.themeIndex());
+            WatchUi.pushView(preview, new IronFistPreviewDelegate(preview, item), WatchUi.SLIDE_LEFT);
+        } else if (id instanceof String && IronFistSettings.optionFor(id as String) != null) {
             // a metric option (swim goal, units, week start, battery display): Start steps it
-            var o = GaugeFieldSettings.optionFor(id as String) as Array;
-            GaugeFieldSettings.stepOption(o);
-            item.setSubLabel(GaugeFieldSettings.optionText(o));
+            var o = IronFistSettings.optionFor(id as String) as Array;
+            IronFistSettings.stepOption(o);
+            item.setSubLabel(IronFistSettings.optionText(o));
             WatchUi.requestUpdate();
         } else if (id instanceof String) {
             // a reading slot: the same live preview, with the slot circled
-            var s = GaugeFieldSettings.slotFor(id as String);
+            var s = IronFistSettings.slotFor(id as String);
             if (s == null) { return; }
-            var cur = GaugeFieldSettings.value(id as String, s[2] as Number);
+            var cur = IronFistSettings.value(id as String, s[2] as Number);
             var allowed = s[3];
             if (allowed == null) {
                 allowed = [];
                 for (var r = 0; r < MetricProvider.COUNT; r++) { (allowed as Array).add(r); }
             }
-            var preview = new GaugeFieldPreview(id as String, allowed as Array, cur);
-            WatchUi.pushView(preview, new GaugeFieldPreviewDelegate(preview, item), WatchUi.SLIDE_LEFT);
+            var preview = new IronFistPreview(id as String, allowed as Array, cur);
+            WatchUi.pushView(preview, new IronFistPreviewDelegate(preview, item), WatchUi.SLIDE_LEFT);
         }
     }
 }
@@ -150,15 +150,15 @@ class GaugeFieldSettingsDelegate extends WatchUi.Menu2InputDelegate {
 //! The Customize menu's live preview: the whole face drawn with the highlighted choice, for the
 //! colour theme or for one reading slot (then that slot is circled), with the choice's name and
 //! its place in the list along the bottom. Up / Down browse, Start applies, Back leaves.
-class GaugeFieldPreview extends WatchUi.View {
-    private var _face as GaugeFieldView;
+class IronFistPreview extends WatchUi.View {
+    private var _face as IronFistView;
     private var _key as String;         // "Theme" or a slot's setting key
     private var _choices as Array;      // the values to browse
     var index as Number;                // which of them is shown
 
     function initialize(key as String, choices as Array, current as Number) {
         View.initialize();
-        _face = new GaugeFieldView();
+        _face = new IronFistView();
         _key = key;
         _choices = choices;
         var i = choices.indexOf(current);
@@ -182,7 +182,7 @@ class GaugeFieldPreview extends WatchUi.View {
     }
 
     private function nameOf(v as Number) as String {
-        return isTheme() ? ThemeArt.NAMES[v] as String : GaugeFieldSettings.readingName(v);
+        return isTheme() ? ThemeArt.NAMES[v] as String : IronFistSettings.readingName(v);
     }
 
     //! Every choice's name, in browsing order (the simulator lists them beside the watch).
@@ -226,7 +226,7 @@ class GaugeFieldPreview extends WatchUi.View {
         var w = dc.getWidth();
         var h = dc.getHeight();
         var s = w / 454.0;
-        var accent = ThemeArt.ACCENTS[isTheme() ? value() : GaugeFieldView.themeIndex()] as Number;
+        var accent = ThemeArt.ACCENTS[isTheme() ? value() : IronFistView.themeIndex()] as Number;
         // circle the slot being changed
         if (!isTheme()) {
             var spot = slotSpot(_key);
@@ -269,11 +269,11 @@ class GaugeFieldPreview extends WatchUi.View {
 
 //! Up / Down (or swipe) browse, Start (or a tap) applies the shown choice and goes back,
 //! Back leaves without changing anything.
-class GaugeFieldPreviewDelegate extends WatchUi.BehaviorDelegate {
-    private var _view as GaugeFieldPreview;
+class IronFistPreviewDelegate extends WatchUi.BehaviorDelegate {
+    private var _view as IronFistPreview;
     private var _parent as WatchUi.MenuItem;
 
-    function initialize(view as GaugeFieldPreview, parent as WatchUi.MenuItem) {
+    function initialize(view as IronFistPreview, parent as WatchUi.MenuItem) {
         BehaviorDelegate.initialize();
         _view = view;
         _parent = parent;

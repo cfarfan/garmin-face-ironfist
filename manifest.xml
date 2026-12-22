@@ -1,5 +1,5 @@
 <iq:manifest version="3" xmlns:iq="http://www.garmin.com/xml/connectiq">
-    <iq:application id="5e2b7c41-9a3d-4f18-b6c2-7d0e1f3a9b54" type="watchface" name="@Strings.AppName" entry="GaugeFieldApp" launcherIcon="@Drawables.LauncherIcon" minApiLevel="3.2.0">
+    <iq:application id="5e2b7c41-9a3d-4f18-b6c2-7d0e1f3a9b54" type="watchface" name="@Strings.AppName" entry="IronFistWatchFace" launcherIcon="@Drawables.LauncherIcon" minApiLevel="3.2.0">
         <iq:products>
             <iq:product id="fenix843mm"/>
             <iq:product id="fenix847mm"/>

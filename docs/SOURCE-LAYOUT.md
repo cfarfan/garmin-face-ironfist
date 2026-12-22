@@ -19,8 +19,8 @@ two side dials, four corner readings, a top gauge, a seconds ring and 20 colour 
 
 | Path | What it is |
 | --- | --- |
-| `source/GaugeFieldView.mc` | Drawing: time, dials, corners, top gauge, seconds ring, week |
-| `source/GaugeFieldApp.mc` | The app, the on-watch Customize menu and its live preview |
+| `source/IronFistView.mc` | Drawing: time, dials, corners, top gauge, seconds ring, week |
+| `source/IronFistWatchFace.mc` | The app, the on-watch Customize menu and its live preview |
 | `source/MetricProvider.mc` | **Slot-agnostic metrics**: any slot can show any metric |
 | `source/ActivityHistory.mc` | Swim/run/bike sums from the activity history (5-minute cache) |
 | `source/ThemeArt.mc`, `source/SecSegs.mc`, `source/WeekMarks.mc` | Generated tables (themes, seconds marks, day letters) |

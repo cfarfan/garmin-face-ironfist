@@ -11,14 +11,14 @@ import Toybox.Time.Gregorian;
 import Toybox.WatchUi;
 import Toybox.Weather;
 
-//! Gauge Field, laid out after the person's own Iron Fist design (its background and
+//! Iron Fist, laid out after the person's own Iron Fist design (its background and
 //! digit artwork and its positions, all on a 454-pixel grid scaled to the screen):
 //! a segmented gauge along the top edge, a battery header, stacked silver hours and
 //! coral minutes, orange corner readings, hollow side dials with progress rings, and a
 //! seconds ring with the date beside it and the week along the bottom edge.
 //! Each reading slot is chosen in the face's settings. Low power: dim time only.
 //! Kept device-safe: only fonts the watch has, artwork scaled by the compiler.
-class GaugeFieldView extends WatchUi.WatchFace {
+class IronFistView extends WatchUi.WatchFace {
     private var _sleeping as Boolean = false;
     //! AMOLED: the screen must be kept dim while asleep (always-on look). MIP screens (fenix 8
     //! Solar) are asleep most of the time and need no protection: they keep the full face.
