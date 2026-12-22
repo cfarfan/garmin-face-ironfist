@@ -1,0 +1,29 @@
+# The tools that make the face's fonts, digits, seconds-ring marks and day letters.
+# Run from the repo root, e.g.:
+#   cargo run --release --manifest-path generators/Cargo.toml --bin make_bmfont
+[package]
+name = "iron-fist-generators"
+version = "0.1.0"
+edition = "2021"
+publish = false
+license = "GPL-3.0-or-later"
+
+[dependencies]
+ab_glyph = "0.2"
+png = "0.17"
+
+[[bin]]
+name = "make_bmfont"
+path = "make_bmfont.rs"
+
+[[bin]]
+name = "make_time_digits"
+path = "make_time_digits.rs"
+
+[[bin]]
+name = "make_sec_segments"
+path = "make_sec_segments.rs"
+
+[[bin]]
+name = "make_week_marks"
+path = "make_week_marks.rs"

@@ -2,7 +2,7 @@
 //! SIL Open Font License) into Garmin custom fonts: AngelCode BMFont text files (.fnt) with a PNG
 //! glyph sheet, one set per fēnix 8 screen size, plus a fonts.xml for each.
 //!
-//! Usage (from app/):  cargo run --release --example make_bmfont
+//! Usage: cargo run --release --manifest-path generators/Cargo.toml --bin make_bmfont
 //!
 //! Sizes are cap heights on the 454-pixel design grid: L = corner values and seconds,
 //! M = dial values, S = date and battery. Units ("m", "hPa") are drawn by the face in the
@@ -11,14 +11,14 @@
 use ab_glyph::{Font, FontVec, PxScale, ScaleFont};
 use std::path::{Path, PathBuf};
 
-const FONT_FILE: &str = "faces/gauge-field/fonts-src/Quantico-Regular.ttf";
+const FONT_FILE: &str = "fonts-src/Quantico-Regular.ttf";
 const CHARS: &str = "0123456789,.%°-:/+ ";
 // The month and day beside the seconds ring: Rajdhani Regular (400), SIL Open Font License.
-const DATE_FONT_FILE: &str = "faces/gauge-field/fonts-src/Rajdhani-Regular.ttf";
+const DATE_FONT_FILE: &str = "fonts-src/Rajdhani-Regular.ttf";
 const DATE_CHARS: &str = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789 ";
 const DATE_CAP: f32 = 15.0;
 // Small labels ("SEC" in the seconds ring): Rajdhani SemiBold (600), SIL Open Font License.
-const LABEL_FONT_FILE: &str = "faces/gauge-field/fonts-src/Rajdhani-SemiBold.ttf";
+const LABEL_FONT_FILE: &str = "fonts-src/Rajdhani-SemiBold.ttf";
 const LABEL_CHARS: &str = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789+ "; // and the notification count
 const LABEL_CAP: f32 = 12.0;
 // C = corner values (20% smaller than L)
@@ -28,13 +28,13 @@ const SIZES: [(&str, f32); 5] = [("L", 23.0), ("C", 18.4), ("M", 19.0), ("S", 12
 const DEVICES: [(&str, f32); 3] = [("fenix843mm", 416.0), ("fenix847mm", 454.0), ("fenix8solar47mm", 260.0)];
 
 fn main() {
-    let app = PathBuf::from(env!("CARGO_MANIFEST_DIR"));
+    let app = PathBuf::from(env!("CARGO_MANIFEST_DIR")).parent().unwrap().to_path_buf();
     let bytes = std::fs::read(app.join(FONT_FILE)).expect("read the font file");
     let font = FontVec::try_from_vec(bytes).expect("parse the font");
     let date_font = FontVec::try_from_vec(std::fs::read(app.join(DATE_FONT_FILE)).expect("read the date font")).expect("parse the date font");
     let label_font = FontVec::try_from_vec(std::fs::read(app.join(LABEL_FONT_FILE)).expect("read the label font")).expect("parse the label font");
     for (dev, width) in DEVICES {
-        let dir = app.join("faces/gauge-field").join(format!("resources-{dev}")).join("fonts");
+        let dir = app.clone().join(format!("resources-{dev}")).join("fonts");
         std::fs::create_dir_all(&dir).expect("make the fonts folder");
         // remove sheets of an earlier font
         for old in ["ocr_l", "ocr_m", "ocr_s"] {

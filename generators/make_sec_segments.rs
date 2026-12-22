@@ -14,7 +14,7 @@
 //! centre (width / 2, 365), ring radius 39, marks from 36.1 to 46 (inside the black border),
 //! 3.84 of every 6 degrees, mark 0 at 12 o'clock.
 //!
-//! Usage (from app/):  cargo run --release --example make_sec_segments
+//! Usage: cargo run --release --manifest-path generators/Cargo.toml --bin make_sec_segments
 
 use std::fmt::Write as _;
 use std::path::PathBuf;
@@ -23,8 +23,8 @@ const DEVICES: [(&str, f64); 3] = [("fenix843mm", 416.0), ("fenix847mm", 454.0),
 const SAMPLES: usize = 16; // per pixel side: 256 coverage samples
 
 fn main() {
-    let app = PathBuf::from(env!("CARGO_MANIFEST_DIR"));
-    let face = app.join("faces/gauge-field");
+    let app = PathBuf::from(env!("CARGO_MANIFEST_DIR")).parent().unwrap().to_path_buf();
+    let face = app.clone();
     for (dev, width) in DEVICES {
         let s = width / 454.0;
         let cx = (width as i64 / 2) as f64; // the face uses the whole-pixel centre (w / 2)

@@ -1,10 +1,10 @@
-// Writes the SVG artwork of the Gauge Field face into faces/gauge-field/resources/drawables:
+// Writes the SVG artwork of the Gauge Field face into resources/drawables:
 //   dial_bg.svg            static background (shaded slate, centre column, warm plates, dial recesses, bezel)
 //   hour_0..9.svg          big hour digits (brushed silver) - an original chamfered digit set
 //   min_0..9.svg           big minute digits (orange)
 //   ico_*.svg              small icons (mountain, flame, stairs, thermometer, battery)
 // Garmin's resource compiler turns each SVG into a bitmap, scaled to the screen (drawables.xml).
-// Usage: node tools/make_gauge_field_svgs.js
+// Usage: node generators/make_gauge_field_svgs.js
 //
 // The face now uses the background (dial_bg.svg) and digit artwork (hour_*, min_*) from the
 // person's own Iron Fist project, copied into the drawables folder. This script leaves those
@@ -12,7 +12,7 @@
 const fs = require("fs");
 const path = require("path");
 
-const out = path.join(__dirname, "..", "faces", "gauge-field", "resources", "drawables");
+const out = path.join(__dirname, "..", "resources", "drawables");
 fs.mkdirSync(out, { recursive: true });
 const ownArtwork = process.argv.includes("--own-artwork");
 const keep = (name) => !ownArtwork && (name === "dial_bg.svg" || /^(hour|min)_\d\.svg$/.test(name));

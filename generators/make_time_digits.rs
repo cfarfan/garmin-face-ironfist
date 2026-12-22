@@ -3,15 +3,15 @@
 //! Iron Fist digit look: an 88 x 118 picture, a brushed-silver (hours) or coral (minutes)
 //! top-to-bottom gradient, a soft drop shadow and a thin dark edge.
 //!
-//! Usage (from app/):  cargo run --release --example make_time_digits
+//! Usage: cargo run --release --manifest-path generators/Cargo.toml --bin make_time_digits
 //! then:               node tools/make_gauge_field_svgs.js   (re-derives the colour themes)
 
 use ab_glyph::{Font, FontVec, OutlineCurve, Point};
 use std::fmt::Write as _;
 use std::path::PathBuf;
 
-const FONT_FILE: &str = "faces/gauge-field/fonts-src/Rajdhani-SemiBold.ttf";
-const OUT_DIR: &str = "faces/gauge-field/resources/drawables";
+const FONT_FILE: &str = "fonts-src/Rajdhani-SemiBold.ttf";
+const OUT_DIR: &str = "resources/drawables";
 // picture box and where the digits sit in it (same as the Iron Fist digit pictures)
 const BOX_W: f32 = 88.0;
 const BOX_H: f32 = 118.0;
@@ -28,7 +28,7 @@ const CORAL: &[(&str, &str)] = &[
 ];
 
 fn main() {
-    let app = PathBuf::from(env!("CARGO_MANIFEST_DIR"));
+    let app = PathBuf::from(env!("CARGO_MANIFEST_DIR")).parent().unwrap().to_path_buf();
     let font = FontVec::try_from_vec(std::fs::read(app.join(FONT_FILE)).expect("read the font")).expect("parse the font");
     // one scale for every digit: the height of "0" fills TOP..BASE
     let zero = font.outline(font.glyph_id('0')).expect("the font has a 0");
