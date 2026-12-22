@@ -1,24 +1,28 @@
 # Connect IQ Store listing
 
-Text and checklist for the store page. The upload itself happens at
-<https://apps.garmin.com/developer/upload> (signed in with a Garmin developer account).
+Text and checklist for the store page. Upload at <https://apps.garmin.com/en-US/developer/upload>,
+signed in with your Garmin account.
 
 ## Upload checklist
 
-1. `./build.sh --export` → `bin/IronFist.iq` (signed with `~/.garmin/developer_key.der`).
+1. `./build.sh --export` makes `bin/IronFist.iq`, signed with `~/.garmin/developer_key.der`.
    Back that key up: every later update must be signed with the same key.
-2. App type: **Watch face**. Upload `bin/IronFist.iq`.
-3. Title: **Iron Fist**
-4. Paste the description and "What's new" below.
-5. Screenshots: `docs/screenshots/hero.png`, `theme-cyan.png`, `theme-line-white.png`,
-   `always-on.png`, `solar.png`, `solar-sleep.png`.
-6. Category: Watch Faces. Price: free (or set up Garmin's merchant program first).
-7. Source / support URL: https://github.com/cfarfan/garmin-face-ironfist
-8. Submit for review (Garmin's review usually takes a few days).
+2. Upload `bin/IronFist.iq`. The store validates it first (signature, and that the manifest's
+   products match the package).
+3. Once it validates, fill in the listing:
+   - Title: **Iron Fist**
+   - Version: **1.0.0** (each later upload needs a higher one)
+   - Description and "What's new": paste from below. Plain text only: no emoji or
+     unusual symbols, which have made uploads fail for other developers.
+   - Screenshots: `docs/screenshots/hero.png`, `theme-cyan.png`, `theme-line-white.png`,
+     `always-on.png`, `solar.png`, `solar-sleep.png` (PNG).
+   - Source / support URL: https://github.com/cfarfan/garmin-face-ironfist
+4. Submit. While Garmin reviews it the app is hidden from the store, but you can preview it and
+   download it to your own watch to test. Garmin emails you when it is approved.
 
 ## Description
 
-Iron Fist is a tactical instrument-panel watch face for the fēnix 8: a segmented gauge along
+Iron Fist is a tactical instrument-panel watch face for the fenix 8: a segmented gauge along
 the rim, stacked hours and minutes, two side dials, four corner readings and a seconds pod.
 
 Every slot is yours to choose. Seven slots (the top gauge, two dials and four corners) each
@@ -30,10 +34,10 @@ sport distance.
 Weekly sport distance: swim, run and ride totals for this week (Sunday or Monday start) or
 the last 7 days, read from your activity history, plus a weekly swim goal on the gauge.
 
-• 25 colour themes, filled or line style
-• Customize on the watch with a live preview, or from Garmin Connect
-• Units: automatic, metres, yards, kilometres or miles
-• AMOLED-safe always-on mode; the Solar keeps the full face, with the date in the seconds pod while asleep
+- 25 colour themes, filled or line style
+- Customize on the watch with a live preview, or from Garmin Connect
+- Units: automatic, metres, yards, kilometres or miles
+- AMOLED-safe always-on mode; the Solar keeps the full face, with the date in the seconds pod while asleep
 
 Permissions: "User profile" reads your activity history (weekly distances), resting heart rate
 and VO2 max; "Sensor history" reads body battery. Nothing leaves the watch.
