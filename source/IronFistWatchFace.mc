@@ -101,7 +101,9 @@ module IronFistSettings {
         var values = o[3] as Array;
         var i = values.indexOf(optionValue(o));
         Application.Properties.setValue(o[0] as String, values[(i + 1) % values.size()] as Number);
-        ActivityHistory.invalidate(); // the week start or units may have changed
+        // units may have changed; the activity sums are in metres and re-read by themselves
+        // when the week start changes (ActivityHistory.summary), so they are kept
+        MetricProvider.invalidate();
     }
 
     //! The slot entry for a setting key, or null.
