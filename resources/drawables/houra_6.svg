@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="88" height="118" viewBox="0 0 88 118">
+  <!-- digit outline from Rajdhani SemiBold (SIL Open Font License 1.1) -->
+  <defs>
+    <linearGradient id="grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="12%" stop-color="#f5f7f9"/>
+      <stop offset="25%" stop-color="#e1e7ef"/>
+      <stop offset="42%" stop-color="#afb5bf"/>
+      <stop offset="58%" stop-color="#858f9e"/>
+      <stop offset="75%" stop-color="#64748b"/>
+      <stop offset="92%" stop-color="#506075"/>
+      <stop offset="100%" stop-color="#465569"/>
+    </linearGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="4"/>
+      <feOffset dx="0" dy="3"/>
+      <feComponentTransfer><feFuncA type="linear" slope="0.70"/></feComponentTransfer>
+      <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <path d="M38.82 92.05 L49.18 92.05 Q60.16 92.05 60.16 80.77 L60.16 68.57 Q60.16 57.30 49.18 57.30 L27.84 57.30 L27.84 80.77 Q27.84 92.05 38.82 92.05 L38.82 92.05 Z M51.32 105.00 L36.68 105.00 Q25.41 105.00 19.16 98.75 Q12.91 92.50 12.91 81.38 L12.91 30.62 Q12.91 19.35 19.16 13.17 Q25.41 7.00 36.68 7.00 L67.01 7.00 Q69.60 7.00 69.60 9.59 L69.60 17.52 Q69.60 19.95 67.01 19.95 L38.82 19.95 Q27.84 19.95 27.84 31.23 L27.84 44.34 L51.32 44.34 Q62.59 44.34 68.84 50.51 Q75.09 56.69 75.09 67.96 L75.09 81.38 Q75.09 92.50 68.84 98.75 Q62.59 105.00 51.32 105.00 L51.32 105.00 Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="6" stroke-linejoin="round"/><path d="M38.82 92.05 L49.18 92.05 Q60.16 92.05 60.16 80.77 L60.16 68.57 Q60.16 57.30 49.18 57.30 L27.84 57.30 L27.84 80.77 Q27.84 92.05 38.82 92.05 L38.82 92.05 Z M51.32 105.00 L36.68 105.00 Q25.41 105.00 19.16 98.75 Q12.91 92.50 12.91 81.38 L12.91 30.62 Q12.91 19.35 19.16 13.17 Q25.41 7.00 36.68 7.00 L67.01 7.00 Q69.60 7.00 69.60 9.59 L69.60 17.52 Q69.60 19.95 67.01 19.95 L38.82 19.95 Q27.84 19.95 27.84 31.23 L27.84 44.34 L51.32 44.34 Q62.59 44.34 68.84 50.51 Q75.09 56.69 75.09 67.96 L75.09 81.38 Q75.09 92.50 68.84 98.75 Q62.59 105.00 51.32 105.00 L51.32 105.00 Z" fill="#000000" fill-rule="nonzero"/>
+</svg>

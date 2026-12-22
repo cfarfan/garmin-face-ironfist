@@ -1,0 +1,10 @@
+<resources>
+    <drawables>
+        <bitmap id="WeekSheetS" filename="week_sheet_s.png" packingFormat="png" dithering="none" />
+        <bitmap id="WeekSheetM" filename="week_sheet_m.png" packingFormat="png" dithering="none" />
+    </drawables>
+    <strings>
+        <string id="WeekPosS">60,226,79,236,104,244,124,246,149,244,171,237,191,226,12,12</string>
+        <string id="WeekPosM">59,225,82,237,102,243,126,246,149,244,171,237,191,226,11,12</string>
+    </strings>
+</resources>

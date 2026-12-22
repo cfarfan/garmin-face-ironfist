@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="88" height="118" viewBox="0 0 88 118">
+  <!-- digit outline from Rajdhani SemiBold (SIL Open Font License 1.1) -->
+  <defs>
+    <linearGradient id="grad" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0" stop-color="#FF3E8A"/><stop offset="1" stop-color="#FFA23E"/></linearGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="4"/>
+      <feOffset dx="0" dy="3"/>
+      <feComponentTransfer><feFuncA type="linear" slope="0.70"/></feComponentTransfer>
+      <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <path d="M38.74 92.05 L49.56 92.05 Q60.54 92.05 60.54 80.77 L60.54 31.23 Q60.54 19.95 49.56 19.95 L38.74 19.95 Q27.77 19.95 27.77 31.23 L27.77 80.77 Q27.77 92.05 38.74 92.05 L38.74 92.05 Z M51.70 105.00 L36.46 105.00 Q25.18 105.00 18.93 98.75 Q12.68 92.50 12.68 81.38 L12.68 30.62 Q12.68 19.35 18.93 13.17 Q25.18 7.00 36.46 7.00 L51.70 7.00 Q62.82 7.00 69.07 13.17 Q75.32 19.35 75.32 30.62 L75.32 81.38 Q75.32 92.50 69.07 98.75 Q62.82 105.00 51.70 105.00 L51.70 105.00 Z" fill="url(#grad)" fill-rule="nonzero"/>
+</svg>

@@ -1,0 +1,15 @@
+Fonts used by the Gauge Field face (both SIL Open Font License, Version 1.1):
+
+Rajdhani-SemiBold.ttf and Rajdhani-Regular.ttf  (licence: OFL-Rajdhani.txt)
+  Rajdhani by Indian Type Foundry, from Google Fonts (https://fonts.google.com/specimen/Rajdhani).
+  The big hour and minute digits: examples/make_time_digits.rs turns its digit outlines into
+  the hour_*.svg / min_*.svg pictures (silver and coral gradients, drop shadow).
+  Rajdhani Regular (400): the month and day beside the seconds ring, rendered into the
+  "date" bitmap font sheets by examples/make_bmfont.rs.
+
+Quantico-Regular.ttf  (licence: OFL-Quantico.txt, Reserved Font Name "Quantico")
+  Quantico by Matthew Desmond (http://www.madtype.com), from Google Fonts
+  (https://fonts.google.com/specimen/Quantico). Every other number: examples/make_bmfont.rs
+  renders it into bitmap font sheets, named "GaugeNumbers" since the licence reserves the name.
+
+Keep each licence file with its font when sharing the face or the fonts.

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- The crystal-rim shadow of dial_bg.svg (crystalVignette), only over the band the top gauge
+     covers (x 80-374, y 0-76 of the 454 grid). The face draws it after the gauge so the rim
+     shadow lies over the gauge's segments too, as it does over the rest of the dial. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="294" height="76" viewBox="80 0 294 76">
+  <defs>
+    <radialGradient id="rim" cx="227" cy="227" r="226" fx="227" fy="227" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#000000" stop-opacity="0.0"/>
+      <stop offset="85%" stop-color="#000000" stop-opacity="0.0"/>
+      <stop offset="94%" stop-color="#000000" stop-opacity="0.40"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0.85"/>
+    </radialGradient>
+    <clipPath id="dial"><circle cx="227" cy="227" r="226"/></clipPath>
+  </defs>
+  <rect x="80" y="0" width="294" height="76" fill="url(#rim)" clip-path="url(#dial)"/>
+</svg>

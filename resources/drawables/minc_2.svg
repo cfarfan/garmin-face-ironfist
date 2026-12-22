@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="88" height="118" viewBox="0 0 88 118">
+  <!-- digit outline from Rajdhani SemiBold (SIL Open Font License 1.1) -->
+  <defs>
+    <linearGradient id="grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#4EE7FE"/>
+      <stop offset="15%" stop-color="#4CE5FD"/>
+      <stop offset="33%" stop-color="#4AE3FB"/>
+      <stop offset="50%" stop-color="#48E2FA"/>
+      <stop offset="67%" stop-color="#3DDBF3"/>
+      <stop offset="83%" stop-color="#35D4ED"/>
+      <stop offset="100%" stop-color="#32D2EB"/>
+    </linearGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="4"/>
+      <feOffset dx="0" dy="3"/>
+      <feComponentTransfer><feFuncA type="linear" slope="0.70"/></feComponentTransfer>
+      <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <path d="M14.81 102.41 L14.81 88.39 Q14.81 78.94 22.89 72.54 L51.70 49.07 Q59.01 43.27 59.01 35.65 L59.01 30.62 Q59.01 19.65 47.58 19.65 L40.11 19.65 Q34.32 19.65 31.73 22.24 Q29.14 24.83 29.14 30.62 L29.14 36.26 Q29.14 39.01 26.55 39.01 L16.79 39.01 Q14.20 39.01 14.20 36.26 L14.20 30.32 Q14.20 19.19 20.45 13.10 Q26.70 7.00 37.98 7.00 L49.87 7.00 Q60.99 7.00 67.24 13.10 Q73.49 19.19 73.49 30.32 L73.49 36.57 Q73.49 48.46 64.19 56.08 L34.93 80.00 Q31.43 82.90 31.43 86.86 L31.43 91.74 L71.05 91.74 Q73.80 91.74 73.80 94.33 L73.80 102.41 Q73.80 105.00 71.05 105.00 L17.56 105.00 Q14.81 105.00 14.81 102.41 L14.81 102.41 Z" fill="url(#grad)" fill-rule="nonzero" filter="url(#shadow)"/>
+</svg>

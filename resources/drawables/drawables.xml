@@ -1,3 +1,14 @@
 <drawables>
-    <bitmap id="LauncherIcon" filename="launcher_icon.png" />
+    <bitmap id="LauncherIcon" filename="launcher_icon.svg" dithering="none" />
+    <!-- static background, scaled to fill the screen -->
+    <bitmap id="DialBg" filename="dial_bg.svg" dithering="floyd_steinberg" scaleX="100%" scaleY="100%" scaleRelativeTo="screen" />
+    <!-- the rim shadow over the top gauge (drawn after it; filled themes only) -->
+    <bitmap id="EdgeShade" filename="edge_shade.svg" packingFormat="png" dithering="none" scaleX="64.76%" scaleY="16.74%" scaleRelativeTo="screen" />
+    <!-- the big time digits and the icons are sheets (several pictures in one), in themes.xml -->
+    <!-- status icons beside the title: white, tinted with the theme's accent when drawn -->
+    <bitmap id="StatBt" filename="stat_bt.svg" packingFormat="png" scaleX="5.2%" scaleY="5.2%" scaleRelativeTo="screen" />
+    <bitmap id="StatBtOff" filename="stat_bt_off.svg" packingFormat="png" scaleX="5.2%" scaleY="5.2%" scaleRelativeTo="screen" />
+    <bitmap id="StatMsg" filename="stat_msg.svg" packingFormat="png" scaleX="6.8%" scaleY="5.5%" scaleRelativeTo="screen" />
+    <bitmap id="StatMsgWide" filename="stat_msg_wide.svg" packingFormat="png" scaleX="9.2%" scaleY="5.5%" scaleRelativeTo="screen" />
+    <bitmap id="IcoBattery" filename="ico_battery.svg" packingFormat="png" scaleX="4%" scaleY="2.2%" scaleRelativeTo="screen" />
 </drawables>

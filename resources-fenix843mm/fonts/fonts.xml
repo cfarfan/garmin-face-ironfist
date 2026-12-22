@@ -1,0 +1,9 @@
+<fonts>
+    <font id="NumL" filename="num_l.fnt" antialias="true" />
+    <font id="NumC" filename="num_c.fnt" antialias="true" />
+    <font id="NumM" filename="num_m.fnt" antialias="true" />
+    <font id="NumS" filename="num_s.fnt" antialias="true" />
+    <font id="NumH" filename="num_h.fnt" antialias="true" />
+    <font id="Date" filename="date.fnt" antialias="true" />
+    <font id="Label" filename="label.fnt" antialias="true" />
+</fonts>

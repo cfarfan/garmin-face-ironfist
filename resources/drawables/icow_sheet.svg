@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1064" height="48" viewBox="0 0 1064 48">
+  <g transform="translate(4,0)"><clipPath id="cut0"><rect x="0" y="0" width="48" height="48"/></clipPath><g clip-path="url(#cut0)"><defs>
+    <linearGradient id="p0_o" x1="0" y1="0" x2="0" y2="48" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FBFBFB"/><stop offset="1" stop-color="#C4C4C4"/>
+    </linearGradient>
+  </defs>
+  <path d="M10,30 C8,20 12,8 18,8 C23,8 23,17 21,24 C20,28 19,31 19,34 Z" fill="url(#p0_o)"/><ellipse cx="15" cy="40" rx="5" ry="4" fill="url(#p0_o)"/><path d="M38,22 C40,12 36,4 30,4 C25,4 25,13 27,20 C28,24 29,27 29,30 Z" fill="url(#p0_o)"/><ellipse cx="33" cy="36" rx="5" ry="4" fill="url(#p0_o)"/></g></g>
+  <g transform="translate(60,0)"><clipPath id="cut1"><rect x="0" y="0" width="48" height="48"/></clipPath><g clip-path="url(#cut1)"><defs>
+    <linearGradient id="p1_o" x1="0" y1="0" x2="0" y2="48" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FBFBFB"/><stop offset="1" stop-color="#C4C4C4"/>
+    </linearGradient>
+  </defs>
+  <path d="M24,43 L7,26 C2,21 3,12 10,9 C16,7 21,10 24,15 C27,10 32,7 38,9 C45,12 46,21 41,26 Z" fill="url(#p1_o)"/><path d="M9,24 H18 L21,18 L26,30 L29,24 H39" fill="none" stroke="#000000" stroke-width="3" stroke-linejoin="round"/></g></g>
+  <g transform="translate(116,0)"><clipPath id="cut2"><rect x="0" y="0" width="48" height="48"/></clipPath><g clip-path="url(#cut2)"><defs>
+    <linearGradient id="p2_o" x1="0" y1="0" x2="0" y2="48" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FBFBFB"/><stop offset="1" stop-color="#C4C4C4"/>
+    </linearGradient>
+  </defs>
+  <path d="M24,3 C30,14 40,18 38,31 C37,40 31,45 24,45 C17,45 11,40 10,31 C9,23 15,19 17,11 C20,17 22,18 24,3 Z" fill="url(#p2_o)"/><path d="M24,24 C27,30 31,32 30,37 C29,41 27,42 24,42 C21,42 18,40 18,36 C18,32 22,30 24,24 Z" fill="#000000"/></g></g>
+  <g transform="translate(172,0)"><clipPath id="cut3"><rect x="0" y="0" width="48" height="48"/></clipPath><g clip-path="url(#cut3)"><defs>
+    <linearGradient id="p3_o" x1="0" y1="0" x2="0" y2="48" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FBFBFB"/><stop offset="1" stop-color="#C4C4C4"/>
+    </linearGradient>
+  </defs>
+  <path d="M2,42 L18,10 L26,24 L32,16 L46,42 Z" fill="url(#p3_o)"/><path d="M18,10 L22,18 L18,16 L14,18 Z" fill="#FFFFFF"/></g></g>
+  <g transform="translate(228,0)"><clipPath id="cut4"><rect x="0" y="0" width="48" height="48"/></clipPath><g clip-path="url(#cut4)"><defs>
+    <linearGradient id="p4_o" x1="0" y1="0" x2="0" y2="48" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FBFBFB"/><stop offset="1" stop-color="#C4C4C4"/>
+    </linearGradient>
+  </defs>
+  <path d="M4,44 V34 H16 V24 H28 V14 H40 V4 H46 V44 Z" fill="url(#p4_o)"/></g></g>
+  <g transform="translate(284,0)"><clipPath id="cut5"><rect x="0" y="0" width="48" height="48"/></clipPath><g clip-path="url(#cut5)"><defs>
+    <linearGradient id="p5_o" x1="0" y1="0" x2="0" y2="48" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FBFBFB"/><stop offset="1" stop-color="#C4C4C4"/>
+    </linearGradient>
+  </defs>
+  <rect x="19" y="3" width="10" height="30" rx="5" fill="url(#p5_o)"/><circle cx="24" cy="36" r="9" fill="url(#p5_o)"/><circle cx="24" cy="36" r="4" fill="#000000"/><path d="M31,9 H37 M31,15 H35 M31,21 H37" stroke="#FBFBFB" stroke-width="2"/></g></g>
+  <g transform="translate(340,0)"><clipPath id="cut6"><rect x="0" y="0" width="48" height="48"/></clipPath><g clip-path="url(#cut6)"><defs>
+    <linearGradient id="p6_o" x1="0" y1="0" x2="0" y2="48" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FBFBFB"/><stop offset="1" stop-color="#C4C4C4"/>
+    </linearGradient>
+  </defs>
+  <circle cx="11" cy="37" r="6" fill="url(#p6_o)"/><path d="M11,37 C11,24 36,30 36,16" fill="none" stroke="url(#p6_o)" stroke-width="4" stroke-dasharray="5,4"/><path d="M36,4 C42,4 45,9 43,14 L36,26 L29,14 C27,9 30,4 36,4 Z" fill="url(#p6_o)"/><circle cx="36" cy="12" r="3" fill="#000000"/></g></g>
+  <g transform="translate(396,0)"><clipPath id="cut7"><rect x="0" y="0" width="48" height="48"/></clipPath><g clip-path="url(#cut7)"><defs>
+    <linearGradient id="p7_o" x1="0" y1="0" x2="0" y2="48" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FBFBFB"/><stop offset="1" stop-color="#C4C4C4"/>
+    </linearGradient>
+  </defs>
+  <path d="M28,2 L9,27 H22 L18,46 L39,19 H26 Z" fill="url(#p7_o)"/></g></g>
+  <g transform="translate(452,0)"><clipPath id="cut8"><rect x="0" y="0" width="48" height="48"/></clipPath><g clip-path="url(#cut8)"><defs>
+    <linearGradient id="p8_o" x1="0" y1="0" x2="0" y2="48" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FBFBFB"/><stop offset="1" stop-color="#C4C4C4"/>
+    </linearGradient>
+  </defs>
+  <path d="M24,5 C32,5 36,12 36,20 V30 L41,36 H7 L12,30 V20 C12,12 16,5 24,5 Z" fill="url(#p8_o)"/><circle cx="24" cy="41" r="4.5" fill="url(#p8_o)"/></g></g>
+  <g transform="translate(508,0)"><clipPath id="cut9"><rect x="0" y="0" width="48" height="48"/></clipPath><g clip-path="url(#cut9)"><defs>
+    <linearGradient id="p9_o" x1="0" y1="0" x2="0" y2="48" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FBFBFB"/><stop offset="1" stop-color="#C4C4C4"/>
+    </linearGradient>
+  </defs>
+  <rect x="13" y="6" width="22" height="38" rx="4" fill="none" stroke="url(#p9_o)" stroke-width="4"/><rect x="19" y="2" width="10" height="5" rx="1.5" fill="url(#p9_o)"/><rect x="17" y="24" width="14" height="16" rx="2" fill="url(#p9_o)"/></g></g>
+  <g transform="translate(564,0)"><clipPath id="cut10"><rect x="0" y="0" width="48" height="48"/></clipPath><g clip-path="url(#cut10)"><defs>
+    <linearGradient id="p10_o" x1="0" y1="0" x2="0" y2="48" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FBFBFB"/><stop offset="1" stop-color="#C4C4C4"/>
+    </linearGradient>
+  </defs>
+  <rect x="13" y="6" width="22" height="38" rx="4" fill="url(#p10_o)"/><rect x="19" y="2" width="10" height="5" rx="1.5" fill="url(#p10_o)"/><path d="M27,11 L18,26 H24 L21,39 L30,22 H24 Z" fill="#000000"/></g></g>
+  <g transform="translate(620,0)"><clipPath id="cut11"><rect x="0" y="0" width="48" height="48"/></clipPath><g clip-path="url(#cut11)"><defs>
+    <linearGradient id="p11_o" x1="0" y1="0" x2="0" y2="48" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FBFBFB"/><stop offset="1" stop-color="#C4C4C4"/>
+    </linearGradient>
+  </defs>
+  <path d="M3,26 H11 L15,14 L21,38 L27,8 L32,30 L35,22 H45" fill="none" stroke="url(#p11_o)" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/></g></g>
+  <g transform="translate(676,0)"><clipPath id="cut12"><rect x="0" y="0" width="48" height="48"/></clipPath><g clip-path="url(#cut12)"><defs>
+    <linearGradient id="p12_o" x1="0" y1="0" x2="0" y2="48" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FBFBFB"/><stop offset="1" stop-color="#C4C4C4"/>
+    </linearGradient>
+  </defs>
+  <path d="M5,34 A19,19 0 0 1 43,34" fill="none" stroke="url(#p12_o)" stroke-width="5" stroke-linecap="round"/><path d="M24,34 L34,18" stroke="url(#p12_o)" stroke-width="4" stroke-linecap="round"/><circle cx="24" cy="34" r="5" fill="url(#p12_o)"/></g></g>
+  <g transform="translate(732,0)"><clipPath id="cut13"><rect x="0" y="0" width="48" height="48"/></clipPath><g clip-path="url(#cut13)"><defs>
+    <linearGradient id="p13_o" x1="0" y1="0" x2="0" y2="48" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FBFBFB"/><stop offset="1" stop-color="#C4C4C4"/>
+    </linearGradient>
+  </defs>
+  <circle cx="34" cy="11" r="5" fill="url(#p13_o)"/><path d="M7,27 L19,17 L27,23 L37,20" fill="none" stroke="url(#p13_o)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M4,35 Q9,30 14,35 T24,35 T34,35 T44,35" fill="none" stroke="url(#p13_o)" stroke-width="4" stroke-linecap="round"/><path d="M4,43 Q9,38 14,43 T24,43 T34,43 T44,43" fill="none" stroke="url(#p13_o)" stroke-width="4" stroke-linecap="round"/></g></g>
+  <g transform="translate(788,0)"><clipPath id="cut14"><rect x="0" y="0" width="48" height="48"/></clipPath><g clip-path="url(#cut14)"><defs>
+    <linearGradient id="p14_o" x1="0" y1="0" x2="0" y2="48" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FBFBFB"/><stop offset="1" stop-color="#C4C4C4"/>
+    </linearGradient>
+  </defs>
+  <circle cx="30" cy="7" r="5" fill="url(#p14_o)"/><path d="M27,15 L21,29 L29,35 L26,45 M21,29 L11,37 M13,21 L22,15 L31,22 L39,19" fill="none" stroke="url(#p14_o)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g></g>
+  <g transform="translate(844,0)"><clipPath id="cut15"><rect x="0" y="0" width="48" height="48"/></clipPath><g clip-path="url(#cut15)"><defs>
+    <linearGradient id="p15_o" x1="0" y1="0" x2="0" y2="48" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FBFBFB"/><stop offset="1" stop-color="#C4C4C4"/>
+    </linearGradient>
+  </defs>
+  <circle cx="11" cy="33" r="8" fill="none" stroke="url(#p15_o)" stroke-width="4"/><circle cx="37" cy="33" r="8" fill="none" stroke="url(#p15_o)" stroke-width="4"/><path d="M11,33 L18,19 L31,19 L37,33 M18,19 L25,33 L31,19 M15,13 H22 M29,13 L31,19" fill="none" stroke="url(#p15_o)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></g></g>
+  <g transform="translate(900,0)"><clipPath id="cut16"><rect x="0" y="0" width="48" height="48"/></clipPath><g clip-path="url(#cut16)"><defs>
+    <linearGradient id="p16_o" x1="0" y1="0" x2="0" y2="48" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FBFBFB"/><stop offset="1" stop-color="#C4C4C4"/>
+    </linearGradient>
+  </defs>
+  <path d="M12,36 A12,12 0 0 1 36,36 Z" fill="url(#p16_o)"/><path d="M8.0,36.0 L3.0,36.0 M10.1,28.0 L5.8,25.5 M16.0,22.1 L13.5,17.8 M24.0,20.0 L24.0,15.0 M32.0,22.1 L34.5,17.8 M37.9,28.0 L42.2,25.5 M40.0,36.0 L45.0,36.0" fill="none" stroke="url(#p16_o)" stroke-width="3.5" stroke-linecap="round"/><path d="M3,42 H45" stroke="url(#p16_o)" stroke-width="4" stroke-linecap="round"/></g></g>
+  <g transform="translate(956,0)"><clipPath id="cut17"><rect x="0" y="0" width="48" height="48"/></clipPath><g clip-path="url(#cut17)"><defs>
+    <linearGradient id="p17_o" x1="0" y1="0" x2="0" y2="48" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FBFBFB"/><stop offset="1" stop-color="#C4C4C4"/>
+    </linearGradient>
+  </defs>
+  <rect x="5" y="9" width="38" height="35" rx="4" fill="none" stroke="url(#p17_o)" stroke-width="4"/><rect x="5" y="9" width="38" height="10" rx="3" fill="url(#p17_o)"/><rect x="13" y="3" width="4" height="10" rx="2" fill="url(#p17_o)"/><rect x="31" y="3" width="4" height="10" rx="2" fill="url(#p17_o)"/><rect x="12" y="24" width="6" height="5" fill="url(#p17_o)"/><rect x="21" y="24" width="6" height="5" fill="url(#p17_o)"/><rect x="30" y="24" width="6" height="5" fill="url(#p17_o)"/><rect x="12" y="33" width="6" height="5" fill="url(#p17_o)"/><rect x="21" y="33" width="6" height="5" fill="url(#p17_o)"/></g></g>
+  <g transform="translate(1012,0)"><clipPath id="cut18"><rect x="0" y="0" width="48" height="48"/></clipPath><g clip-path="url(#cut18)"><defs>
+    <linearGradient id="p18_o" x1="0" y1="0" x2="0" y2="48" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FBFBFB"/><stop offset="1" stop-color="#C4C4C4"/>
+    </linearGradient>
+  </defs>
+  <path d="M24,4 V22 M24,18 L19,23 M24,18 L29,23" fill="none" stroke="url(#p18_o)" stroke-width="4" stroke-linecap="round"/><path d="M20,15 C13,10 6,18 5,30 C4,40 8,44 14,42 C19,40 20,36 20,30 Z" fill="url(#p18_o)"/><path d="M28,15 C35,10 42,18 43,30 C44,40 40,44 34,42 C29,40 28,36 28,30 Z" fill="url(#p18_o)"/></g></g>
+</svg>

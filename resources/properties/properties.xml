@@ -1,0 +1,35 @@
+<resources>
+  <properties>
+    <property id="AccentColor" type="number">0xFF6A1A</property>
+    <!-- colour theme (ThemeArt.NAMES) -->
+    <property id="Theme" type="number">0</property>
+    <!-- title under the battery; empty hides it -->
+    <property id="BrandText" type="string">IRON FIST</property>
+    <!-- which metric each slot shows: a MetricProvider id (source/MetricProvider.mc):
+         0 steps, 1 heart rate, 2 calories, 3 altitude, 4 floors, 5 temperature, 6 distance,
+         7 active minutes (week), 8 notifications, 9 battery, 10 body battery, 11 stress,
+         12 pressure, 13 swim this week, 14 swim last 7 days, 15 swim goal %, 16 last swim,
+         17 run this week, 18 ride this week, 19 resting heart rate, 20 VO2 max,
+         21 battery days, 22 step goal %, 23 active calories, 24 weather high/low,
+         25 sunrise/sunset, 26 date -->
+    <!-- the top arc: battery by default (a new id, so watches with the earlier "steps" default pick it up) -->
+    <property id="TopArc" type="number">9</property>
+    <property id="LeftDial" type="number">1</property>
+    <property id="RightDial" type="number">0</property>
+    <property id="TopLeft" type="number">3</property>
+    <property id="TopRight" type="number">2</property>
+    <property id="BottomLeft" type="number">4</property>
+    <property id="BottomRight" type="number">5</property>
+    <!-- metric provider options -->
+    <!-- weekly swim goal in metres -->
+    <property id="SwimGoal" type="number">5000</property>
+    <!-- 0 auto (the watch's units: pool m/yd, road km/mi), 1 yards, 2 kilometres, 3 metres, 4 miles -->
+    <property id="DistanceUnit" type="number">0</property>
+    <!-- weeks start on 0 Sunday or 1 Monday -->
+    <property id="FirstDayOfWeek" type="number">0</property>
+    <!-- battery shown as 0 percent or 1 days remaining -->
+    <property id="BatteryMode" type="number">0</property>
+    <!-- bluetooth and notification icons beside the title: 1 shown, 0 hidden -->
+    <property id="StatusIcons" type="number">1</property>
+  </properties>
+</resources>

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="454" height="454" viewBox="0 0 454 454">
+  <defs>
+    <linearGradient id="ln" gradientUnits="userSpaceOnUse" x1="0" y1="20" x2="0" y2="434">
+      <stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#FFFFFF"/>
+    </linearGradient>
+    <clipPath id="dial"><circle cx="227" cy="227" r="223"/></clipPath>
+  </defs>
+  <rect width="454" height="454" fill="#000000"/>
+  <g clip-path="url(#dial)" fill="none" stroke="url(#ln)" stroke-width="2.4" stroke-linejoin="round">
+    <!-- centre column -->
+    <path d="M 80.1 55.1 L 127 110 L 127 344 L 80.1 398.9 M 373.9 55.1 L 327 110 L 327 344 L 373.9 398.9"/>
+    <!-- side plates (top and bottom edges) -->
+    <path d="M 0 166 L 127 166 M 0 287 L 127 287 M 327 166 L 454 166 M 327 287 L 454 287"/>
+    
+  </g>
+  
+</svg>

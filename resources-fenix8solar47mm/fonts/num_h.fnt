@@ -1,0 +1,23 @@
+info face="GaugeNumbers" size=16 bold=0 italic=0 charset="" unicode=1 stretchH=100 smooth=1 aa=1 padding=0,0,0,0 spacing=1,1
+common lineHeight=16 base=12 scaleW=124 scaleH=11 pages=1 packed=0
+page id=0 file="num_h.png"
+chars count=19
+char id=48 x=1 y=1 width=7 height=9 xoffset=0 yoffset=3 xadvance=7 page=0 chnl=15
+char id=49 x=9 y=1 width=6 height=9 xoffset=0 yoffset=3 xadvance=6 page=0 chnl=15
+char id=50 x=16 y=1 width=6 height=9 xoffset=0 yoffset=3 xadvance=7 page=0 chnl=15
+char id=51 x=23 y=1 width=7 height=9 xoffset=0 yoffset=3 xadvance=7 page=0 chnl=15
+char id=52 x=31 y=1 width=7 height=9 xoffset=0 yoffset=3 xadvance=7 page=0 chnl=15
+char id=53 x=39 y=1 width=7 height=9 xoffset=0 yoffset=3 xadvance=7 page=0 chnl=15
+char id=54 x=47 y=1 width=6 height=9 xoffset=0 yoffset=3 xadvance=7 page=0 chnl=15
+char id=55 x=54 y=1 width=7 height=9 xoffset=0 yoffset=3 xadvance=7 page=0 chnl=15
+char id=56 x=62 y=1 width=7 height=9 xoffset=0 yoffset=3 xadvance=7 page=0 chnl=15
+char id=57 x=70 y=1 width=6 height=9 xoffset=0 yoffset=3 xadvance=7 page=0 chnl=15
+char id=44 x=77 y=1 width=2 height=4 xoffset=1 yoffset=10 xadvance=4 page=0 chnl=15
+char id=46 x=80 y=1 width=2 height=2 xoffset=1 yoffset=10 xadvance=4 page=0 chnl=15
+char id=37 x=83 y=1 width=10 height=9 xoffset=0 yoffset=3 xadvance=11 page=0 chnl=15
+char id=176 x=94 y=1 width=5 height=5 xoffset=0 yoffset=3 xadvance=6 page=0 chnl=15
+char id=45 x=100 y=1 width=5 height=2 xoffset=0 yoffset=8 xadvance=5 page=0 chnl=15
+char id=58 x=106 y=1 width=2 height=6 xoffset=1 yoffset=6 xadvance=4 page=0 chnl=15
+char id=47 x=109 y=1 width=4 height=9 xoffset=0 yoffset=3 xadvance=4 page=0 chnl=15
+char id=43 x=114 y=1 width=7 height=6 xoffset=0 yoffset=6 xadvance=7 page=0 chnl=15
+char id=32 x=122 y=1 width=1 height=1 xoffset=0 yoffset=0 xadvance=3 page=0 chnl=15
