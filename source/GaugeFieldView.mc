@@ -20,6 +20,9 @@ import Toybox.Weather;
 //! Kept device-safe: only fonts the watch has, artwork scaled by the compiler.
 class GaugeFieldView extends WatchUi.WatchFace {
     private var _sleeping as Boolean = false;
+    //! AMOLED: the screen must be kept dim while asleep (always-on look). MIP screens (fenix 8
+    //! Solar) are asleep most of the time and need no protection: they keep the full face.
+    private var _burnIn as Boolean = false;
     private var _shownAt as Number = -1; // System.getTimer() when the face last appeared
     //! a theme to draw instead of the chosen one (the Customize menu's theme preview), or -1
     var forceTheme as Number = -1;
@@ -81,6 +84,8 @@ class GaugeFieldView extends WatchUi.WatchFace {
 
     function initialize() {
         WatchFace.initialize();
+        var ds = System.getDeviceSettings();
+        _burnIn = (ds has :requiresBurnInProtection) && ds.requiresBurnInProtection;
     }
 
     private function vfont(faces as Array, px as Float, fallback) {
@@ -377,7 +382,7 @@ class GaugeFieldView extends WatchUi.WatchFace {
         var hoursY = 161.85 * s; // hours and minutes brought together, keeping a small band between them
         var minutesY = 280.85 * s; // the seconds ring sits over the bottom of the minutes
 
-        if (_sleeping) {
+        if (_sleeping && _burnIn) {
             drawAod(dc, w, cx, cy, s, hourStr, minStr, hoursY, minutesY, clock.min);
             return;
         }
@@ -450,7 +455,8 @@ class GaugeFieldView extends WatchUi.WatchFace {
         drawSubdial(dc, dialX, dialY, dialR, s, left, iconFor(left), true);
         drawSubdial(dc, w - dialX, dialY, dialR, s, right, iconFor(right), false);
 
-        drawBottom(dc, cx, cy, w, s, clock.sec);
+        // asleep on a MIP screen the face is drawn once a minute: no seconds then
+        drawBottom(dc, cx, cy, w, s, _sleeping ? -1 : clock.sec);
     }
 
     // ------------------------------------------------------------ parts
@@ -640,6 +646,7 @@ class GaugeFieldView extends WatchUi.WatchFace {
     }
 
     //! Seconds ring with SEC and the seconds, the date beside it, and the week along the bottom edge.
+    //! sec < 0: no seconds (asleep on a MIP screen), the ring unlit and empty.
     private function drawBottom(dc as Dc, cx as Number, cy as Number, w as Number, s as Float, sec as Number) as Void {
         var secY = 365.0 * s;
         var secR = 39.0 * s;
@@ -689,9 +696,11 @@ class GaugeFieldView extends WatchUi.WatchFace {
         dc.drawCircle(cx, secY.toNumber(), (secR + 8.5 * s + 0.5).toNumber());
         // "SEC" in the small Rajdhani SemiBold bitmap font, its capitals centred 13 units above
         var labelCap = (12.0 * s + 0.5).toNumber(); // the label font's capital height (make_bmfont.rs)
-        dc.setColor(SUBTEXT, Graphics.COLOR_TRANSPARENT);
-        dc.drawText(cx, (secY - 13.0 * s - Graphics.getFontAscent(_fLabel) + labelCap / 2.0).toNumber(), _fLabel, "SEC", Graphics.TEXT_JUSTIFY_CENTER);
-        drawValue(dc, cx, secY + 10.0 * s, sec.format("%02d"), "", _ocrL, _fSmall, mix(ACCENT, ACCENT2, 0.5), false);
+        if (sec >= 0) {
+            dc.setColor(SUBTEXT, Graphics.COLOR_TRANSPARENT);
+            dc.drawText(cx, (secY - 13.0 * s - Graphics.getFontAscent(_fLabel) + labelCap / 2.0).toNumber(), _fLabel, "SEC", Graphics.TEXT_JUSTIFY_CENTER);
+            drawValue(dc, cx, secY + 10.0 * s, sec.format("%02d"), "", _ocrL, _fSmall, mix(ACCENT, ACCENT2, 0.5), false);
+        }
 
         drawDateWeek(dc, cx, cy, w, s, secY, ACCENT, WEEKDAY, false);
     }
