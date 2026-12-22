@@ -1,5 +1,7 @@
 # Connect IQ Store listing
 
+Live: https://apps.garmin.com/apps/362f6fe9-2071-47dc-b533-4182163a1c2d (approved, version 1.0.0)
+
 Text and checklist for the store page. Upload at <https://apps.garmin.com/en-US/developer/upload>,
 signed in with your Garmin account.
 

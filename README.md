@@ -6,11 +6,13 @@
 
 <img src="docs/screenshots/hero.png" width="340" alt="Iron Fist on a fēnix 8 47 mm, Orange theme">
 
-[![Connect IQ](https://img.shields.io/badge/Connect%20IQ-watch%20face-007cc3?logo=garmin&logoColor=white)](https://developer.garmin.com/connect-iq/)
+[![Get it on Connect IQ](https://img.shields.io/badge/Connect%20IQ%20Store-get%20it%20free-007cc3?logo=garmin&logoColor=white)](https://apps.garmin.com/apps/362f6fe9-2071-47dc-b533-4182163a1c2d)
 [![fēnix 8](https://img.shields.io/badge/f%C4%93nix%208-43%20%C2%B7%2047%20%C2%B7%2047%20Solar-e5a93c)](#supported-watches)
 [![Themes](https://img.shields.io/badge/themes-25-dc2626)](#themes)
 [![Metrics](https://img.shields.io/badge/metrics-27-06b6d4)](#metrics)
 [![License: GPL-3.0-or-later](https://img.shields.io/badge/license-GPL--3.0--or--later-blue.svg)](LICENSE)
+
+**[Install from the Connect IQ Store](https://apps.garmin.com/apps/362f6fe9-2071-47dc-b533-4182163a1c2d)**
 
 </div>
 
@@ -103,6 +105,9 @@ Open them in Garmin Connect (phone) or on the watch under **Watch Face → Iron 
 | fēnix 8 43 mm | 416 × 416 AMOLED |
 | fēnix 8 47 mm | 454 × 454 AMOLED |
 | fēnix 8 Solar 47 mm | 260 × 260 MIP |
+
+The Connect IQ Store also offers it on the fēnix 8 AMOLED 51 mm and tactix 8 AMOLED 47 mm, which
+share a part number with the 47 mm.
 
 Each watch needs its own fonts and seconds marks (`resources-<watch>/`), so new models are added
 by running the generators for them.
