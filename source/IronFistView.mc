@@ -75,6 +75,12 @@ class IronFistView extends WatchUi.WatchFace {
     private const SUBTEXT = 0x94A3B8;
     private const WEEKDAY = 0x8898A8;
     private const SEC_TRACK = 0x1A222C;
+    //! the seconds ring's track while asleep on a MIP screen: SEC_TRACK is too dark for its
+    //! 64 colours and would show as black, so the pod looked empty
+    private const SEC_TRACK_MIP = 0x555555;
+    private const MONTHS = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"];
+    // where drawDateWeek puts the month and day
+    private enum { DATE_BESIDE_POD, DATE_UNDER_MINUTES, DATE_IN_POD }
     private const TITLE = 0xE2E8F0;
 
     function initialize() {
@@ -637,7 +643,8 @@ class IronFistView extends WatchUi.WatchFace {
     }
 
     //! Seconds ring with SEC and the seconds, the date beside it, and the week along the bottom edge.
-    //! sec < 0: no seconds (asleep on a MIP screen), the ring unlit and empty.
+    //! sec < 0: no seconds (asleep on a MIP screen): the ring is an unlit track and the pod
+    //! shows the month and day instead, in place of "SEC" and the seconds.
     private function drawBottom(dc as Dc, cx as Number, cy as Number, w as Number, s as Float, sec as Number) as Void {
         var secY = 365.0 * s;
         var secR = 39.0 * s;
@@ -650,6 +657,7 @@ class IronFistView extends WatchUi.WatchFace {
             dc.setPenWidth(2);
             dc.drawCircle(cx, secY.toNumber(), (secR + 11.0 * s).toNumber());
         }
+        var track = sec < 0 ? SEC_TRACK_MIP : SEC_TRACK;
         // 60 even segments drawn as short thick arcs (the watch smooths arcs well, like the dial
         // rings): 3 of every 6 degrees, lit up to this second with the theme's gradient, the rest
         // a dark track; their outer ends go under the border
@@ -664,7 +672,7 @@ class IronFistView extends WatchUi.WatchFace {
                 var by = (i / 10) * ch;
                 opt[:bitmapX] = bx;
                 opt[:bitmapY] = by;
-                opt[:tintColor] = i <= sec ? _secCols[i] as Number : SEC_TRACK;
+                opt[:tintColor] = i <= sec ? _secCols[i] as Number : track;
                 // x, y place the sheet's corner, so the cell lands on the mark's own spot
                 dc.drawBitmap2((_secPos[2 * i] as Number) - bx, (_secPos[2 * i + 1] as Number) - by, _secMarks, opt);
             }
@@ -677,7 +685,7 @@ class IronFistView extends WatchUi.WatchFace {
             var sy = secY.toNumber();
             for (var i = 0; i < 60; i++) {
                 var deg = 90 - i * 6; // counter-clockwise from 3 o'clock; second 0 at 12
-                dc.setColor(i <= sec ? _secCols[i] as Number : SEC_TRACK, Graphics.COLOR_TRANSPARENT);
+                dc.setColor(i <= sec ? _secCols[i] as Number : track, Graphics.COLOR_TRANSPARENT);
                 dc.drawArc(cx, sy, rMid, Graphics.ARC_CLOCKWISE, deg + 2, deg - 2);
             }
         }
@@ -687,20 +695,27 @@ class IronFistView extends WatchUi.WatchFace {
         dc.drawCircle(cx, secY.toNumber(), (secR + 8.5 * s + 0.5).toNumber());
         // "SEC" in the small Rajdhani SemiBold bitmap font, its capitals centred 13 units above
         var labelCap = (12.0 * s + 0.5).toNumber(); // the label font's capital height (make_bmfont.rs)
-        if (sec >= 0) {
-            dc.setColor(SUBTEXT, Graphics.COLOR_TRANSPARENT);
-            dc.drawText(cx, (secY - 13.0 * s - Graphics.getFontAscent(_fLabel) + labelCap / 2.0).toNumber(), _fLabel, "SEC", Graphics.TEXT_JUSTIFY_CENTER);
-            drawValue(dc, cx, secY + 10.0 * s, sec.format("%02d"), "", _ocrL, _fSmall, mix(ACCENT, ACCENT2, 0.5), false);
+        // "SEC" and the seconds; asleep on MIP, the month and day in their places
+        var label = "SEC";
+        var value = sec.format("%02d");
+        if (sec < 0) {
+            var now = Gregorian.info(Time.now(), Time.FORMAT_SHORT);
+            label = MONTHS[(now.month as Number) - 1] as String;
+            value = (now.day as Number).toString();
         }
+        dc.setColor(SUBTEXT, Graphics.COLOR_TRANSPARENT);
+        dc.drawText(cx, (secY - 13.0 * s - Graphics.getFontAscent(_fLabel) + labelCap / 2.0).toNumber(), _fLabel, label, Graphics.TEXT_JUSTIFY_CENTER);
+        drawValue(dc, cx, secY + 10.0 * s, value, "", _ocrL, _fSmall, mix(ACCENT, ACCENT2, 0.5), false);
 
-        drawDateWeek(dc, cx, cy, w, s, secY, ACCENT, WEEKDAY, false);
+        drawDateWeek(dc, cx, cy, w, s, secY, ACCENT, WEEKDAY, sec < 0 ? DATE_IN_POD : DATE_BESIDE_POD);
     }
 
-    //! The month and day beside the seconds pod (centred on secY) and the week along the bottom
-    //! edge, today's letter and its mark in `mark`, the other days in `days`.
-    private function drawDateWeek(dc as Dc, cx as Number, cy as Number, w as Number, s as Float, secY as Float, mark as Number, days as Number, together as Boolean) as Void {
+    //! The month and day beside the seconds pod (centred on secY), under the minutes, or not at
+    //! all when the pod shows them (dateAt), and the week along the bottom edge, today's letter
+    //! and its mark in `mark`, the other days in `days`.
+    private function drawDateWeek(dc as Dc, cx as Number, cy as Number, w as Number, s as Float, secY as Float, mark as Number, days as Number, dateAt as Number) as Void {
         var now = Gregorian.info(Time.now(), Time.FORMAT_SHORT);
-        var months = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"];
+        var months = MONTHS;
         var dateX = 58.5 * s; // a small gap from the seconds ring (its edge is at about 48.5)
         dc.setColor(0xFFFFFF, Graphics.COLOR_TRANSPARENT);
         // centre the capitals and digits themselves on the ring's centre line: the text's top goes
@@ -708,10 +723,10 @@ class IronFistView extends WatchUi.WatchFace {
         // on it, so it doesn't depend on how a watch centres a whole line (with its descender space)
         var capH = (15.0 * s + 0.5).toNumber(); // the date font's capital height (make_bmfont.rs)
         var dateTop = (secY - Graphics.getFontAscent(_fDate) + capH / 2.0).toNumber();
-        if (together) {
+        if (dateAt == DATE_UNDER_MINUTES) {
             // "NOV 17" as one line centred under the minutes (the always-on display has no seconds pod)
             dc.drawText(cx, dateTop, _fDate, months[(now.month as Number) - 1] + " " + (now.day as Number).toString(), Graphics.TEXT_JUSTIFY_CENTER);
-        } else {
+        } else if (dateAt == DATE_BESIDE_POD) {
             dc.drawText(cx - dateX, dateTop, _fDate, months[(now.month as Number) - 1], Graphics.TEXT_JUSTIFY_RIGHT);
             dc.drawText(cx + dateX, dateTop, _fDate, (now.day as Number).toString(), Graphics.TEXT_JUSTIFY_LEFT);
         }
@@ -844,7 +859,7 @@ class IronFistView extends WatchUi.WatchFace {
         }
 
         // "NOV 17" together where the seconds pod was, and the week
-        drawDateWeek(dc, x0, y0, w, s, 365.0 * s + oy, white, white, true);
+        drawDateWeek(dc, x0, y0, w, s, 365.0 * s + oy, white, white, DATE_UNDER_MINUTES);
 
         // burn-in guard: only every other pixel row stays lit, the other half next minute, so
         // no pixel is lit two minutes running and half as many are lit at once
