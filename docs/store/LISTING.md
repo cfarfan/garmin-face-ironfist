@@ -11,7 +11,7 @@ Text and checklist for the store page. The upload itself happens at
 3. Title: **Iron Fist**
 4. Paste the description and "What's new" below.
 5. Screenshots: `docs/screenshots/hero.png`, `theme-cyan.png`, `theme-line-white.png`,
-   `always-on.png`, `solar.png`.
+   `always-on.png`, `solar.png`, `solar-sleep.png`.
 6. Category: Watch Faces. Price: free (or set up Garmin's merchant program first).
 7. Source / support URL: https://github.com/cfarfan/garmin-face-ironfist
 8. Submit for review (Garmin's review usually takes a few days).
@@ -33,7 +33,7 @@ the last 7 days, read from your activity history, plus a weekly swim goal on the
 • 25 colour themes, filled or line style
 • Customize on the watch with a live preview, or from Garmin Connect
 • Units: automatic, metres, yards, kilometres or miles
-• AMOLED-safe always-on mode; the Solar model keeps the full face
+• AMOLED-safe always-on mode; the Solar keeps the full face, with the date in the seconds pod while asleep
 
 Permissions: "User profile" reads your activity history (weekly distances), resting heart rate
 and VO2 max; "Sensor history" reads body battery. Nothing leaves the watch.
