@@ -23,16 +23,12 @@ class IronFistView extends WatchUi.WatchFace {
     //! AMOLED: the screen must be kept dim while asleep (always-on look). MIP screens (fenix 8
     //! Solar) are asleep most of the time and need no protection: they keep the full face.
     private var _burnIn as Boolean = false;
-    private var _shownAt as Number = -1; // System.getTimer() when the face last appeared
     //! a theme to draw instead of the chosen one (the Customize menu's theme preview), or -1
     var forceTheme as Number = -1;
     //! a reading slot to draw with another reading (the Customize menu's preview), or null
     var forceSlotKey as String? = null;
     var forceSlotValue as Number = 0;
 
-    function onShow() as Void {
-        _shownAt = System.getTimer();
-    }
     private var _fSmall as Graphics.VectorFont or Graphics.FontDefinition = Graphics.FONT_TINY;   // date
     private var _fTitle as Graphics.VectorFont or Graphics.FontDefinition = Graphics.FONT_TINY;   // the title under the header
     private var _fWeek as Graphics.VectorFont or Graphics.FontDefinition = Graphics.FONT_XTINY;   // week letters
@@ -405,14 +401,11 @@ class IronFistView extends WatchUi.WatchFace {
         }
         drawHeader(dc, cx, 50.0 * s, s, slot("TopArc", MetricProvider.BATTERY), gauge, ACCENT); // the same metric as the gauge
 
-        // title under the battery (settings: "Title text"; empty hides it)
-        // for the first 10 seconds after the face appears the title shows when this copy was
-        // built, so the copy installed on the watch can be checked against the latest build
+        // title under the battery (settings: "Title text"; empty hides it). The build stamp is
+        // in the Customize menu ("Build"), not here.
         var brand = Application.Properties.getValue("BrandText");
         var title = "";
-        if (_shownAt >= 0 && System.getTimer() - _shownAt < 10000) {
-            title = "BUILD " + (WatchUi.loadResource(Rez.Strings.BuildStamp) as String);
-        } else if (brand instanceof String && (brand as String).length() > 0) {
+        if (brand instanceof String && (brand as String).length() > 0) {
             title = (brand as String).toUpper();
         }
         if (title.length() > 0) {
@@ -495,7 +488,7 @@ class IronFistView extends WatchUi.WatchFace {
         var off = titleW / 2.0 + 30.0 * s;
         if (off < 52.0 * s) { off = 52.0 * s; }
         if (off > 110.0 * s) { off = titleW / 2.0 + 18.0 * s; }
-        if (off > 110.0 * s) { return; } // a title too wide (the build stamp): no room
+        if (off > 110.0 * s) { return; } // a title too wide: no room
         var bt = settings.phoneConnected ? _statBt : _statBtOff;
         if (bt != null) {
             var b = bt as BitmapResource;
