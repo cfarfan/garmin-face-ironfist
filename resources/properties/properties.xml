@@ -1,6 +1,5 @@
 <resources>
   <properties>
-    <property id="AccentColor" type="number">0xFF6A1A</property>
     <!-- colour theme (ThemeArt.NAMES) -->
     <property id="Theme" type="number">0</property>
     <!-- title under the battery; empty hides it -->
