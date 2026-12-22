@@ -41,18 +41,22 @@ including weekly swim, run and ride distance read from your activity history.
 
 ## Themes
 
+All 25 themes. Most fill the panels with shading; Line Neon, Line Sunset, Line White and Line Lime
+draw line art on black. Choose one in the phone settings or in the Customize menu on the watch.
+
 <div align="center">
 
-| | | |
-|:---:|:---:|:---:|
-| <img src="docs/screenshots/theme-cyan.png" width="220"><br>**Cyan** | <img src="docs/screenshots/theme-red.png" width="220"><br>**Red** | <img src="docs/screenshots/theme-gold.png" width="220"><br>**Gold** |
-| <img src="docs/screenshots/theme-violet.png" width="220"><br>**Violet** | <img src="docs/screenshots/theme-line-white.png" width="220"><br>**Line White** | <img src="docs/screenshots/theme-line-neon.png" width="220"><br>**Line Neon** |
+| | | | | |
+|:---:|:---:|:---:|:---:|:---:|
+| <img src="docs/screenshots/themes/orange.png" width="150"><br>**Orange** | <img src="docs/screenshots/themes/cyan.png" width="150"><br>**Cyan** | <img src="docs/screenshots/themes/green.png" width="150"><br>**Green** | <img src="docs/screenshots/themes/red.png" width="150"><br>**Red** | <img src="docs/screenshots/themes/gold.png" width="150"><br>**Gold** |
+| <img src="docs/screenshots/themes/violet.png" width="150"><br>**Violet** | <img src="docs/screenshots/themes/teal-blue.png" width="150"><br>**Teal Blue** | <img src="docs/screenshots/themes/lemon-blue.png" width="150"><br>**Lemon Blue** | <img src="docs/screenshots/themes/plum-cream.png" width="150"><br>**Plum Cream** | <img src="docs/screenshots/themes/olive-camo.png" width="150"><br>**Olive Camo** |
+| <img src="docs/screenshots/themes/neon-pink.png" width="150"><br>**Neon Pink** | <img src="docs/screenshots/themes/sky-blue.png" width="150"><br>**Sky Blue** | <img src="docs/screenshots/themes/monochrome.png" width="150"><br>**Monochrome** | <img src="docs/screenshots/themes/terminal.png" width="150"><br>**Terminal** | <img src="docs/screenshots/themes/bubblegum.png" width="150"><br>**Bubblegum** |
+| <img src="docs/screenshots/themes/hi-vis-yellow.png" width="150"><br>**Hi-Vis Yellow** | <img src="docs/screenshots/themes/orange-black.png" width="150"><br>**Orange Black** | <img src="docs/screenshots/themes/ice.png" width="150"><br>**Ice** | <img src="docs/screenshots/themes/line-neon.png" width="150"><br>**Line Neon** | <img src="docs/screenshots/themes/line-sunset.png" width="150"><br>**Line Sunset** |
+| <img src="docs/screenshots/themes/line-white.png" width="150"><br>**Line White** | <img src="docs/screenshots/themes/line-lime.png" width="150"><br>**Line Lime** | <img src="docs/screenshots/themes/steel-teal.png" width="150"><br>**Steel Teal** | <img src="docs/screenshots/themes/royal-chrome.png" width="150"><br>**Royal Chrome** | <img src="docs/screenshots/themes/cobalt.png" width="150"><br>**Cobalt** |
 
 </div>
 
-All 25: Orange, Cyan, Green, Red, Gold, Violet, Teal Blue, Lemon Blue, Plum Cream, Olive Camo,
-Neon Pink, Sky Blue, Monochrome, Terminal, Bubblegum, Hi-Vis Yellow, Orange Black, Ice, Line Neon,
-Line Sunset, Line White, Line Lime, Steel Teal, Royal Chrome, Cobalt.
+<sub>Captured on a fēnix 8 47 mm in the Connect IQ simulator, with its demo sensor data.</sub>
 
 ## Always-on and MIP
 
