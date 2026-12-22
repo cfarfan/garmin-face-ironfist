@@ -91,6 +91,12 @@ module MetricProvider {
     var _act as Activity.Info? = null;
     var _settings as System.DeviceSettings? = null;
 
+    // readings that change slowly, kept for the current minute instead of read every second
+    // (weather, sun times, body battery and the profile cost far more than ActivityMonitor)
+    const SLOW = [TEMPERATURE, WEATHER_HIGH_LOW, SUN_EVENT, BODY_BATTERY, RESTING_HR, VO2_MAX];
+    var _slow as Dictionary = {};        // metric id -> its reading, for minute _slowAt
+    var _slowAt as Number = -1;
+
     // ------------------------------------------------------------ settings
 
     function numberSetting(key as String, dflt as Number, lo as Number, hi as Number) as Number {
@@ -127,13 +133,38 @@ module MetricProvider {
         return NAMES[(id >= 0 && id < COUNT) ? id : 0] as ResourceId;
     }
 
+    //! Forget the readings kept for this minute (after a settings change).
+    function invalidate() as Void {
+        _slow = {};
+        _slowAt = -1;
+    }
+
     //! One metric as { :value, :unit, :label, :progress, :icon } (see the module comment).
-    //! An unknown id gives steps.
+    //! An unknown id gives steps. The dictionary may be shared: don't change it.
     function getMetricData(metricId as Number) as Dictionary {
         var t = System.getTimer();
         if (_settings == null || _frameAt < 0 || t - _frameAt > 500 || t < _frameAt) {
             beginFrame();
         }
+        if (SLOW.indexOf(metricId) < 0) {
+            return read(metricId);
+        }
+        var minute = Time.now().value() / 60;
+        if (minute != _slowAt) {
+            _slow = {};
+            _slowAt = minute;
+        }
+        var kept = _slow[metricId];
+        if (kept != null) {
+            return kept as Dictionary;
+        }
+        var m = read(metricId);
+        _slow[metricId] = m;
+        return m;
+    }
+
+    //! A metric read now (getMetricData without the per-minute cache).
+    function read(metricId as Number) as Dictionary {
         var info = _info as ActivityMonitor.Info;
         var settings = _settings as System.DeviceSettings;
         switch (metricId) {

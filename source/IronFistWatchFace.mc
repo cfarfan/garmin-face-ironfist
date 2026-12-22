@@ -10,7 +10,10 @@ class IronFistWatchFace extends Application.AppBase {
     function getInitialView() as [Views] or [Views, InputDelegates] {
         return [ new IronFistView() ];
     }
-    function onSettingsChanged() as Void { WatchUi.requestUpdate(); }
+    function onSettingsChanged() as Void {
+        MetricProvider.invalidate(); // units may have changed
+        WatchUi.requestUpdate();
+    }
 
     //! The watch's own "Customize" menu for this face (Watch Face > Iron Fist > Customize):
     //! every setting the phone app offers except the title text, plus the build stamp.
