@@ -32,7 +32,8 @@ including weekly swim, run and ride distance read from your activity history.
 - **Live Customize menu on the watch:** browse themes and metrics with a preview of the whole dial,
   then press Start to apply.
 - **AMOLED-safe always-on mode:** white outlines, alternate pixel rows dark, and a small shift each
-  minute, which keeps it around 6% lit (Garmin's limit is 10%). MIP screens keep the full face.
+  minute, which keeps it around 6% lit (Garmin's limit is 10%). MIP screens keep the full face,
+  with the date in the seconds pod while asleep.
 - **Sharp on every size:** Quantico and Rajdhani bitmap fonts and the artwork are generated for each
   watch's exact resolution.
 
@@ -55,8 +56,8 @@ Line Sunset, Line White, Line Lime, Steel Teal, Royal Chrome, Cobalt.
 
 <div align="center">
 
-| <img src="docs/screenshots/always-on.png" width="240"><br>**Always-on (AMOLED)** | <img src="docs/screenshots/solar.png" width="240"><br>**fēnix 8 Solar (MIP)** |
-|:---:|:---:|
+| <img src="docs/screenshots/always-on.png" width="220"><br>**Always-on (AMOLED)** | <img src="docs/screenshots/solar.png" width="220"><br>**fēnix 8 Solar (MIP)** | <img src="docs/screenshots/solar-sleep.png" width="220"><br>**Solar asleep** |
+|:---:|:---:|:---:|
 
 </div>
 
